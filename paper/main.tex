@@ -1,0 +1,789 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SN}{\mathrm{SN}}
+\newcommand{\SNFS}{\mathrm{SNFS}}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\ket}[1]{| #1 \rangle}
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\ketbra}[2]{| #1 \rangle \langle #2 |}
+
+\title{Disproof of Clarisse's Pure-State Schmidt-Witness Conjecture and Quadratic Schmidt Balls Around the Identity}
+\author{Lluis Eriksson}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In 2006, Clarisse (\textit{J.\ Phys.\ A: Math.\ Gen.} \textbf{39}, 4239) formulated two central conjectures governing Schmidt-number-$k$ balls around the maximally mixed state: Conjecture~II.1 proposes that $I_{d^2} + \beta \rho \in \SN_k$ for every bipartite density operator $\rho$ on $\mathbb{C}^d \otimes \mathbb{C}^d$ whenever $\beta \le 2(2k^2 - 1)$, while Conjecture~II.2 proposes that the exact random Schmidt-$k$ robustness of every pure state $\ket{\psi}$ is attained by a diagonally filtered isotropic $k$-Schmidt witness. Abellanet-Vidal, M\"uller-Rigat, and Rico (\textit{Quantum} \textbf{10}, 2260, 2026) recently reaffirmed Conjecture~II.1 as open and incorporated it into a spectral framework whose strongest dimension-independent guarantee remained linear ($\beta_k = k + 1$).
+
+We establish four structural theorems addressing both conjectures across all dimensions and all Schmidt numbers. First (Theorem~\ref{thm:block-trace}), for every $k, r, m \ge 1$ ($d = r + m$) and every rank-$r$ orthogonal projection $P$, we prove that the block-trace map $\Lambda_{Q_k}(\rho) = \Tr(\rho)P + \Tr(P\rho)P^\perp + P^\perp \rho P^\perp - \frac{1}{k}\rho$ is $k$-positive, yielding a family of non-isotropic $k$-Schmidt witnesses $W_{Q_k}$ and all their local filtrations. Second (Theorem~\ref{thm:c22-disproof}), we completely refute Clarisse's Conjecture~II.2 for every $k \ge 2$ and every local dimension $d \ge k + 2$: on the pure states $\ket{\psi_{k,m}(\epsilon)} \propto \sum_{i=1}^k \ket{ii} + \epsilon \sum_{j=k+1}^{k+m} \ket{jj}$ ($m = d - k \ge 2$) at explicit $\epsilon = 1/(10km)$, filtered block-trace witnesses strictly beat every diagonally filtered isotropic witness, with the asymptotic threshold ratio approaching $1/2$ as $m, k \to \infty$; at $(k, d, \epsilon) = (2, 4, 1/10)$, a rational certificate at $u = 3/4$ gives $\beta_{Q_2} = 14039/224 < \frac{101}{10}(4 + \sqrt{6}) < \beta_{\mathrm{C22}}$. Third (Theorem~\ref{thm:secular}), we resolve Conjecture~II.1 sharply over the entire diagonally filtered isotropic witness cone: for all $k, d \ge 1$ and all pure states $\ket{\psi}$, $\beta_{\mathrm{C22}}(\ket{\psi}; k) \ge 2(2k^2 - 1)$, with equality (for $k \ge 2$) if and only if $\ket{\psi}$ is maximally entangled on $2k \otimes 2k$. The proof uncovers an exact discrete-versus-continuous mechanism: the continuous relaxation dips strictly below $2(2k^2 - 1)$ on the open effective-dimension interval $(2k - 1/k, 2k)$ down to $2k^2 - 1 + 2k\sqrt{k^2 - 1}$, missing every integer dimension by $\Delta_k = [2k^2 - 1 + 2k\sqrt{k^2 - 1}]^{-1}$. Fourth (Theorem~\ref{thm:quadratic-ball}), combining an exact i.i.d.\ rank-$k$ diagonal decomposition with a Rademacher-averaged Schur-complement construction, we prove the first dimension-independent quadratic Schmidt ball $I_{d_A d_B} + (k^2 + 2k - 1)\rho \in \SN_k$ for all $d_A, d_B, k \ge 1$. This breaks the twenty-year linear $O(k)$ barrier, recovers the sharp separability threshold $\beta_1 = 2$, yields the unconditional dimension-independent distillability criterion $\lambda_{\min}(\rho^{T_B}) < -1/7$, and quadratically upgrades the spectral criterion of \textit{Quantum} \textbf{10}, 2260 (2026). For $k = 2$, an explicit Bloch-sphere projection frame further proves the exact sharp two-qutrit ball $I_9 + 15\rho \in \SN_2$ ($\lambda_{\min}(\rho^{T_B}) < -1/15$) and the two-ququart ball $I_{16} + \frac{38}{3}\rho \in \SN_2$ ($\lambda_{\min}(\rho^{T_B}) < -3/38$, improving Clarisse's $d = 4$ lower bound from $7$ to $38/3$). All core algebraic theorems and certificates are verified across five independent layers, including an AST-audited zero-float exact rational verifier, 50-digit \texttt{mpmath} checks, an adversarial \texttt{pytest} suite, and a pure-\texttt{Init} Lean~4.36.0 formalization.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+The geometry of bipartite quantum states of bounded Schmidt number sits at the intersection of entanglement theory, operator theory, and positive linear maps~\cite{TerhalHorodecki2000,SanperaBrussLewenstein2001}. A bipartite density operator $\rho \in \mathcal{B}(\mathbb{C}^{d_A} \otimes \mathbb{C}^{d_B})$ has \emph{Schmidt number at most $k$}, written $\rho \in \SN_k$, if it admits a convex decomposition $\rho = \sum_\ell p_\ell \ketbra{\phi_\ell}{\phi_\ell}$ into pure states $\ket{\phi_\ell}$ of Schmidt rank at most $k$; here $\SN_1 = \SEP$ is the separable cone. Following the robustness framework of Vidal and Tarrach~\cite{VidalTarrach1999} and the separability-ball geometry of Gurvits and Barnum~\cite{GurvitsBarnum2002}, Clarisse~\cite{Clarisse2006} introduced the \emph{random Schmidt-$k$ robustness} of a state $\rho$ and investigated the largest ball around the identity contained in $\SN_k$.
+
+Specifically, for any normalized bipartite state $\rho$ on $\mathbb{C}^d \otimes \mathbb{C}^d$, Clarisse~\cite{Clarisse2006} considered the unnormalized mixture
+\begin{equation}
+\label{eq:rho-beta}
+\rho_\beta \;=\; I_{d^2} + \beta \rho, \qquad \beta \ge 0,
+\end{equation}
+and proved (Theorem~II.2 of~\cite{Clarisse2006}) that for any pure state $\ket{\psi} = \sum_{i=1}^d b_i \ket{ii}$ ($b_1 \ge b_2 \ge \dots \ge b_d \ge 0$, $\sum_i b_i^2 = 1$), $\rho_\beta \in \SN_k$ whenever $\beta \le \frac{d k - 1}{(d - k) b_1 b_2}$. Since $b_1 b_2 \le 1/2$, this yields the dimension-dependent lower bound $\beta \le \frac{2(dk - 1)}{d - k}$ on $\mathbb{C}^d \otimes \mathbb{C}^d$ (which equals $10$ at $d = 3, k = 2$, $7$ at $d = 4, k = 2$, and decays to $2k$ as $d \to \infty$). On the other hand, evaluating the isotropic $k$-Schmidt witness on the maximally entangled state $\ket{\Phi_{d'}^+} = \frac{1}{\sqrt{d'}}\sum_{i=1}^{d'} \ket{ii}$ yields the exact threshold $\beta_{\max}(\ket{\Phi_{d'}^+}; k) = \frac{d'(k d' - 1)}{d' - k}$ for $d' > k$, whose minimum over all integers $d' > k$ occurs at $d' = 2k$ with value $2(2k^2 - 1)$. Guided by this calculation and by his Proposition~II.1 connecting random Schmidt-2 robustness to entanglement distillability, Clarisse~\cite{Clarisse2006} formulated two explicit conjectures:
+
+\begin{conjecture}[Clarisse Conjecture~II.1,~\cite{Clarisse2006}]
+\label{conj:c21}
+For every $k \ge 1$, every $d \ge 1$, and every normalized state $\rho$ on $\mathbb{C}^d \otimes \mathbb{C}^d$, the unnormalized operator $I_{d^2} + \beta \rho$ belongs to $\SN_k$ whenever $\beta \le 2(2k^2 - 1)$.
+\end{conjecture}
+
+\begin{conjecture}[Clarisse Conjecture~II.2,~\cite{Clarisse2006}]
+\label{conj:c22}
+For every $k \ge 1$, every $d \ge k + 1$, and every pure state $\ket{\psi} = \sum_{i=1}^d b_i \ket{ii}$ on $\mathbb{C}^d \otimes \mathbb{C}^d$, the exact random Schmidt-$k$ robustness (equivalently, the exact inverse threshold $\beta_{\max}(\ket{\psi}; k)^{-1}$) is attained by a diagonally filtered isotropic $k$-Schmidt witness $(D_x \otimes D_x)(I_{d^2} - \frac{1}{k}\ketbra{\tilde{\Phi}_d^+}{\tilde{\Phi}_d^+})(D_x \otimes D_x)$ with $D_x = \operatorname{diag}(x_1, \dots, x_d) \ge 0$.
+\end{conjecture}
+
+For $k = 1$, Conjecture~\ref{conj:c21} reduces to $\beta \le 2$, which holds tightly by the Vidal and Tarrach random robustness bound $R_r(\ket{\psi}) = b_1 b_2 \le 1/2$~\cite{VidalTarrach1999} (and is achieved by $\ket{\Phi_2^+}$). For every $k \ge 2$, however, both conjectures remained open for twenty years. While Johnston, Li, Plosker, Poon, and Regula~\cite{Johnston2018} resolved the distinct problem of standard versus generalized robustness of $k$-entanglement for pure states, random Schmidt-$k$ robustness and Conjectures~\ref{conj:c21} and~\ref{conj:c22} remained unresolved. In November 2026, Abellanet-Vidal, M\"uller-Rigat, and Rico~\cite{AbellanetVidal2026} extended Conjecture~\ref{conj:c21} to a spectral criterion for absolutely Schmidt-number-$k$ states ($\SNFS_k$, Conjecture~1 of~\cite{AbellanetVidal2026}), explicitly confirmed that Conjecture~\ref{conj:c21} remained unproved despite numerical checks over $10^6$ Haar-random unitaries, and noted that the strongest known dimension-independent lower bound valid on arbitrary $\mathbb{C}^N \otimes \mathbb{C}^M$ spaces (derived from Lewenstein et al.~\cite{Lewenstein2016}) was only linear in $k$, namely $\beta_k = k + 1$ (Theorem~5 of~\cite{AbellanetVidal2026}).
+
+\subsection{Summary of Main Results}
+
+This paper establishes four theorems that completely refute Conjecture~\ref{conj:c22} across all $k \ge 2$ and $d \ge k + 2$, sharply resolve Conjecture~\ref{conj:c21} on the entire diagonally filtered isotropic witness cone, and break the twenty-year linear $O(k)$ barrier with the first universal quadratic Schmidt ball together with exact sharp two-qutrit and improved two-ququart thresholds.
+
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{Universal Block-Trace $k$-Positive Map (Theorem~\ref{thm:block-trace}).} For every $k, r, m \ge 1$ ($d = r + m$) and every rank-$r$ orthogonal projection $P$ on $\mathbb{C}^d$ with $P^\perp = I_d - P$, the linear map
+\[
+\Lambda_{Q_k}(\rho) \;=\; \Tr(\rho) P + \Tr(P\rho) P^\perp + P^\perp \rho P^\perp - \frac{1}{k}\rho
+\]
+is $k$-positive. The proof requires only simultaneous diagonalization of regularized Gram matrices, the Schur complement, the Sherman and Morrison identity, and the elementary subadditivity $\sum_{j=1}^k \frac{\lambda_j}{1+\lambda_j} \ge \frac{\sum_j \lambda_j}{1 + \sum_j \lambda_j}$. Consequently, its Choi operator $W_{Q_k}$ and every local filtration $(A \otimes B) W_{Q_k} (A \otimes B)^\dagger$ are valid $k$-Schmidt witnesses.
+
+\item \textbf{Complete All-Dimension Refutation of Conjecture~\ref{conj:c22} (Theorem~\ref{thm:c22-disproof}).} For \emph{every} $k \ge 2$ and \emph{every} local dimension $d \ge k + 2$ ($m = d - k \ge 2$), consider the pure state
+\[
+\ket{\psi_{k,m}(\epsilon)} \;=\; \frac{1}{\sqrt{k + m\epsilon^2}}\left(\sum_{i=1}^k \ket{ii} + \epsilon \sum_{j=k+1}^{k+m} \ket{jj}\right).
+\]
+We prove via exact fractional-linear endpoint reduction that for all $0 < \epsilon \le \frac{1}{2k}$, every diagonally filtered isotropic witness satisfies $\beta_{\mathrm{C22}}(\ket{\psi_{k,m}(\epsilon)}; k) > \frac{k + m\epsilon^2}{k\epsilon}(k^2 + (k-1)\sqrt{k(k+1)})$. By contrast, the diagonally filtered block-trace witness $W_{Q_k}(u_0, 1)$ at $u_0 = \sqrt{m/(k(k+1))}$ satisfies $\lim_{\epsilon \to 0^+} \epsilon \beta_{Q_k} = k^2 + (k-1)\sqrt{k(k+1)/m}$, and at the explicit rational parameter $\epsilon = \frac{1}{10km}$ strictly beats $\beta_{\mathrm{C22}}$ for every $k \ge 2$ and $m \ge 2$. As $m, k \to \infty$, the ratio $\beta_{Q_k} / \beta_{\mathrm{C22}}$ drops toward $1/2$. At the minimal counterexample $(k, d) = (2, 4)$ with $\epsilon = 1/10$, the rational choice $u = 3/4$ yields the exact cleared-integer certificate $\beta_{Q_2}(3/4) = \frac{14039}{224} \approx 62.674 < \frac{101}{10}(4 + \sqrt{6}) \approx 65.140 < \beta_{\mathrm{C22}} \approx 69.058$ (equivalent to $247^2 = 61009 < 75264 = 6 \cdot 112^2$).
+
+\item \textbf{Sharp Secular Theorem for Conjecture~\ref{conj:c21} on the Filtered Isotropic Cone (Theorem~\ref{thm:secular}).} Although diagonally filtered isotropic witnesses are suboptimal for pure states in general, we prove that they can never violate Conjecture~\ref{conj:c21}: for every $k \ge 1$, every $d \ge 1$, and every pure state $\ket{\psi}$,
+\[
+\beta_{\mathrm{C22}}(\ket{\psi}; k) \;\ge\; 2(2k^2 - 1),
+\]
+with equality (for $k \ge 2$) if and only if $\ket{\psi}$ is maximally entangled on $2k \otimes 2k$. Our proof reduces the dual problem to the discrete secular minimization $\min\{k(\sum t_i)^2 - \sum t_i^2 : \sum \frac{t_i^2}{1+t_i^2} = k, t_i \ge 0\}$ and exposes why continuous convex relaxations fail: the continuous effective-dimension relaxation drops strictly below $2(2k^2 - 1)$ on the open interval $m_{\mathrm{eff}} \in (2k - 1/k, 2k)$, achieving its minimum $2k^2 - 1 + 2k\sqrt{k^2 - 1}$ at $m_{\mathrm{eff}}^* = k + \sqrt{k^2 - 1}$, yet misses every integer dimension by the exact gap $\Delta_k = [2k^2 - 1 + 2k\sqrt{k^2 - 1}]^{-1}$.
+
+\item \textbf{Dimension-Independent Quadratic Schmidt Ball and Low-Dimensional Thresholds (Theorem~\ref{thm:quadratic-ball}).} On the primal side, we decompose $I_{d^2} + \beta\ketbra{\psi}{\psi}$ into orthogonal diagonal and off-diagonal budgets. An exact two-line i.i.d.\ rank-$k$ identity supplies $\beta_{\mathrm{diag}} = k - 1$ at zero off-diagonal cost; a Rademacher-averaged Schur-complement rank-$k$ construction combined with $\mathbb{Z}_3^d$ phase twirling supplies $\beta_{\mathrm{off}} = k(k + 1)$ universally. Together they yield
+\[
+I_{d_A d_B} + (k^2 + 2k - 1)\rho \;\in\; \SN_k \qquad \forall d_A, d_B, k \ge 1,\; \forall \rho,
+\]
+upgrading the prior linear $k + 1$ bound~\cite{Lewenstein2016,AbellanetVidal2026} to quadratic $O(k^2)$ growth (within an asymptotic factor of $4$ of Clarisse's conjectured $4k^2 - 2$), recovering the sharp $k = 1$ constant $2$, yielding the unconditional dimension-independent 1-distillability criterion $\lambda_{\min}(\rho^{T_B}) < -1/7$ (Corollary~\ref{cor:distill}), and quadratically upgrading Theorem~5 of~\cite{AbellanetVidal2026} (Corollary~\ref{cor:quantum2026}). For $k = 2$ and $d \in \{3, 4\}$, replacing the diagonal and off-diagonal layers by a scaled-diagonally-dominant (factor-width-2) decomposition and an explicit Bloch-sphere projection frame $P = I_d - u u^T$ yields the \emph{exact sharp} two-qutrit ball $I_9 + 15\rho \in \SN_2$ ($\lambda_{\min}(\rho^{T_B}) < -1/15$) and the two-ququart ball $I_{16} + \frac{38}{3}\rho \in \SN_2$ ($\lambda_{\min}(\rho^{T_B}) < -3/38$, improving Clarisse's Theorem~II.2 bound from $7$ to $38/3$).
+\end{enumerate}
+
+Figure~\ref{fig:summary} summarizes both the all-dimension refutation of Conjecture~\ref{conj:c22} and the quadratic Schmidt-ball hierarchy established by Theorem~\ref{thm:quadratic-ball}. We note transparently that Conjecture~\ref{conj:c21} in full generality (i.e., proving or refuting $I_{d^2} + 2(2k^2 - 1)\rho \in \SN_k$ for all $d \ge 4$ and $k \ge 2$ against arbitrary non-isotropic $k$-Schmidt witnesses) is not settled here: Theorem~\ref{thm:secular} resolves it completely over the diagonally filtered isotropic cone, Theorem~\ref{thm:quadratic-ball}(c) settles the sharp $d = 3, k = 2$ radius $15$ and advances $d = 4, k = 2$ to $38/3$, and Theorem~\ref{thm:quadratic-ball}(b) closes the asymptotic scaling gap from linear $k + 1$ to quadratic $k^2 + 2k - 1$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_clarisse_summary.pdf}
+\caption{Overview of the dual and primal resolutions. (a) Ratio $\beta_{Q_k}/\beta_{\mathrm{C22}}$ of the filtered block-trace witness (Theorem~\ref{thm:block-trace}) to Clarisse's Conjecture~II.2 baseline across tail multiplicity $m = d - k$ and Schmidt number $k$ in the $\epsilon \to 0^+$ limit, together with the exact finite-$\epsilon$ rational certificate at $(k, m, \epsilon, u) = (2, 2, 1/10, 3/4)$ (Theorem~\ref{thm:c22-disproof}). (b) Universal quadratic Schmidt-ball radius $k^2 + 2k - 1$ (Theorem~\ref{thm:quadratic-ball}(b)) compared with the prior linear guarantee $k + 1$~\cite{Lewenstein2016,AbellanetVidal2026}, the exact $d = 3$ sharp threshold $15$ and constructive $d = 4$ threshold $38/3$ at $k = 2$ (Theorem~\ref{thm:quadratic-ball}(c)), and Clarisse's conjectured barrier $2(2k^2 - 1)$ (Theorem~\ref{thm:secular}).}
+\label{fig:summary}
+\end{figure}
+
+\section{Preliminaries and Normalization Conventions}
+\label{sec:prelim}
+
+Let $\mathcal{H} = \mathbb{C}^{d_A} \otimes \mathbb{C}^{d_B}$ with $D = d_A d_B$; when $d_A = d_B = d$ we write $I_{d^2}$ for the identity operator on $\mathbb{C}^d \otimes \mathbb{C}^d$. For each integer $k \ge 1$, the convex cone of unnormalized positive semidefinite operators of Schmidt number at most $k$ is
+\[
+\SN_k \;=\; \left\{\sum_{\ell} \ketbra{\phi_\ell}{\phi_\ell} \;:\; \ket{\phi_\ell} \in \mathbb{C}^{d_A} \otimes \mathbb{C}^{d_B},\; \operatorname{SR}(\ket{\phi_\ell}) \le k \right\},
+\]
+where $\operatorname{SR}(\ket{\phi})$ denotes the Schmidt rank of $\ket{\phi}$. Its dual cone $\mathcal{W}_k := \{W = W^\dagger : \Tr(W \sigma) \ge 0 \;\forall \sigma \in \SN_k\}$ consists of all Hermitian \emph{$k$-Schmidt witnesses} (termed $(k+1)$-Schmidt witnesses in~\cite{Clarisse2006}, as they detect states of Schmidt number at least $k + 1$). By the Terhal and Horodecki~\cite{TerhalHorodecki2000} and Choi and Jamio\l kowski correspondence, a Hermitian operator $W$ on $\mathbb{C}^d \otimes \mathbb{C}^d$ belongs to $\mathcal{W}_k$ if and only if $W = (\id_d \otimes \Lambda)(\ketbra{\tilde{\Phi}_d^+}{\tilde{\Phi}_d^+})$ for a $k$-positive linear map $\Lambda : M_d(\mathbb{C}) \to M_d(\mathbb{C})$, where $\ket{\tilde{\Phi}_d^+} := \sum_{i=1}^d \ket{ii}$ is the unnormalized maximally entangled vector and $\ket{\Phi_d^+} := d^{-1/2}\ket{\tilde{\Phi}_d^+}$.
+
+For any normalized state $\rho$ ($\rho \succeq 0$, $\Tr(\rho) = 1$), define the \emph{exact Schmidt-$k$ ball threshold}
+\begin{equation}
+\label{eq:beta-max}
+\beta_{\max}(\rho; k) \;:=\; \sup\big\{\beta \ge 0 \;:\; I_{d^2} + \beta \rho \in \SN_k\big\},
+\end{equation}
+with $\beta_{\max}(\rho; k) = +\infty$ when $\rho \in \SN_k$. Because $\SN_k$ is a closed convex cone containing $I_{d^2}$ in its interior, conic duality yields
+\begin{equation}
+\label{eq:duality}
+\beta_{\max}(\rho; k) \;=\; \inf\left\{\frac{\Tr(W)}{-\Tr(W\rho)} \;:\; W \in \mathcal{W}_k,\; \Tr(W\rho) < 0\right\}.
+\end{equation}
+Equivalently, any $W \in \mathcal{W}_k$ with $\Tr(W\rho) < 0$ certifies the upper bound $\beta_{\max}(\rho; k) \le \frac{\Tr(W)}{-\Tr(W\rho)}$, while any explicit decomposition $I_{d^2} + \beta \rho \in \SN_k$ certifies the lower bound $\beta_{\max}(\rho; k) \ge \beta$.
+
+\begin{remark}[Normalization in Clarisse~\cite{Clarisse2006}]
+\label{rem:clarisse-norm}
+Clarisse~\cite{Clarisse2006} defines the unnormalized random Schmidt-$n$ robustness $R_{r,n}(\rho)$ in Eq.~(22) by $\rho + R_{r,n}(\rho) I_{d^2} \in \SN_n$, so that $R_{r,n}(\rho) = \beta_{\max}(\rho; n)^{-1}$; in Example~II.1 this yields $R_{r,n}(\ket{\Phi_d^+}) = \frac{d - n}{d(nd - 1)}$ and hence $\beta_{\max}(\ket{\Phi_d^+}; n) = \frac{d(nd - 1)}{d - n}$. In Eqs.~(37) and~(40) of~\cite{Clarisse2006}, a factor $d^2$ appears (matching the normalized identity $I_{d^2}/d^2$) and Eq.~(37) prints $\min$ in place of $\max$. Working with the witness-to-trace ratio $\beta_{\max}(\rho; k)$ in~\eqref{eq:duality} removes all normalization ambiguity and leaves every inequality and ratio in Theorems~\ref{thm:c22-disproof} and~\ref{thm:secular} invariant.
+\end{remark}
+
+For a pure state $\ket{\psi} = \sum_{i=1}^d b_i \ket{ii}$ ($b_i \ge 0$, $\sum_{i=1}^d b_i^2 = 1$), consider a general diagonally filtered isotropic $k$-Schmidt witness
+\begin{equation}
+\label{eq:diag-iso}
+W_{\mathrm{iso},k}(x, z) \;:=\; (D_x \otimes D_z)\left(I_{d^2} - \frac{1}{k}\ketbra{\tilde{\Phi}_d^+}{\tilde{\Phi}_d^+}\right)(D_x \otimes D_z),
+\end{equation}
+with $D_x = \operatorname{diag}(x_1, \dots, x_d)$, $D_z = \operatorname{diag}(z_1, \dots, z_d)$, and $x_i, z_i \ge 0$. Direct expansion gives
+\begin{align*}
+\Tr\big(W_{\mathrm{iso},k}(x, z)\big) &\;=\; \Big(\sum_i x_i^2\Big)\Big(\sum_i z_i^2\Big) - \frac{1}{k}\sum_i x_i^2 z_i^2, \\
+-\bra{\psi} W_{\mathrm{iso},k}(x, z) \ket{\psi} &\;=\; \frac{1}{k}\Big(\sum_i b_i x_i z_i\Big)^2 - \sum_i b_i^2 x_i^2 z_i^2.
+\end{align*}
+Writing $y_i := x_i z_i \ge 0$, the Cauchy and Schwarz inequality $(\sum_i x_i^2)(\sum_i z_i^2) \ge (\sum_i y_i)^2$ implies that symmetric diagonal filtrations $x_i = z_i = \sqrt{y_i}$ are globally optimal within the asymmetric diagonal class~\eqref{eq:diag-iso}. Clarisse's Conjecture~II.2 threshold is therefore
+\begin{equation}
+\label{eq:beta-c22}
+\beta_{\mathrm{C22}}(\ket{\psi}; k) \;:=\; \inf\left\{\frac{k\left(\sum_{i=1}^d y_i\right)^2 - \sum_{i=1}^d y_i^2}{\left(\sum_{i=1}^d b_i y_i\right)^2 - k\sum_{i=1}^d b_i^2 y_i^2} \;:\; y \in \mathbb{R}_{\ge 0}^d,\; \left(\sum_{i=1}^d b_i y_i\right)^2 > k\sum_{i=1}^d b_i^2 y_i^2\right\}.
+\end{equation}
+Conjecture~\ref{conj:c22} asserts that $\beta_{\max}(\ket{\psi}; k) = \beta_{\mathrm{C22}}(\ket{\psi}; k)$ for every pure state $\ket{\psi}$ and every $k \ge 1$.
+
+\section{Universal Block-Trace \texorpdfstring{$k$}{k}-Positive Map}
+\label{sec:block-trace}
+
+To transcend the isotropic witness cone, we introduce an explicit one-projection deformation of the reduction map that remains $k$-positive in every dimension and for every Schmidt number $k \ge 1$.
+
+\begin{theorem}[Universal Block-Trace $k$-Positive Map]
+\label{thm:block-trace}
+Let $k, r, m \ge 1$ be integers, let $d = r + m$, and let $P \in M_d(\mathbb{C})$ be an orthogonal projection of rank $r$, with complementary projection $P^\perp := I_d - P$ of rank $m$. Define the linear map $\Lambda_{Q_k} : M_d(\mathbb{C}) \to M_d(\mathbb{C})$ by
+\begin{equation}
+\label{eq:lambda-qk}
+\Lambda_{Q_k}(\rho) \;:=\; \Tr(\rho)\, P + \Tr(P\rho)\, P^\perp + P^\perp \rho P^\perp - \frac{1}{k}\rho.
+\end{equation}
+Then $\Lambda_{Q_k}$ is $k$-positive. Consequently, its Choi operator
+\begin{equation}
+\label{eq:w-qk}
+W_{Q_k} \;:=\; (\id_d \otimes \Lambda_{Q_k})(\ketbra{\tilde{\Phi}_d^+}{\tilde{\Phi}_d^+}) \;=\; I_d \otimes I_d - (P^\perp)^T \otimes P^\perp + \ketbra{\Phi_{P^\perp}}{\Phi_{P^\perp}} - \frac{1}{k}\ketbra{\tilde{\Phi}_d^+}{\tilde{\Phi}_d^+},
+\end{equation}
+where $\ket{\Phi_{P^\perp}} := (I_d \otimes P^\perp)\ket{\tilde{\Phi}_d^+}$ and $T$ denotes transposition in the computational basis, belongs to $\mathcal{W}_k$, as does every local filtration $(A \otimes B) W_{Q_k} (A \otimes B)^\dagger$ for arbitrary $A, B \in M_d(\mathbb{C})$.
+\end{theorem}
+
+\begin{proof}
+To verify $k$-positivity of $\Lambda_{Q_k}$, it suffices to prove $(\id_k \otimes \Lambda_{Q_k})(\ketbra{\Psi}{\Psi}) \succeq 0$ for every vector $\ket{\Psi} = \sum_{\alpha=1}^k \ket{\alpha} \otimes \ket{w_\alpha} \in \mathbb{C}^k \otimes \mathbb{C}^d$. Decompose each $\ket{w_\alpha} = \ket{u_\alpha} + \ket{v_\alpha}$ with $\ket{u_\alpha} := P\ket{w_\alpha} \in \operatorname{im}(P)$ and $\ket{v_\alpha} := P^\perp \ket{w_\alpha} \in \operatorname{im}(P^\perp)$. Define the vectors $\ket{u} := \sum_{\alpha=1}^k \ket{\alpha} \otimes \ket{u_\alpha} \in \mathcal{H}_1 := \mathbb{C}^k \otimes \operatorname{im}(P)$ and $\ket{v} := \sum_{\alpha=1}^k \ket{\alpha} \otimes \ket{v_\alpha} \in \mathcal{H}_2 := \mathbb{C}^k \otimes \operatorname{im}(P^\perp)$, so $\ket{\Psi} = \ket{u} + \ket{v}$ with $\mathcal{H}_1 \perp \mathcal{H}_2$.
+
+Define the $k \times k$ Hermitian positive semidefinite matrices $G_U$ and $G_V$ by $(G_U)_{\alpha\beta} := \braket{u_\beta}{u_\alpha}$ and $(G_V)_{\alpha\beta} := \braket{v_\beta}{v_\alpha}$ (equivalently $G_U = (U^\dagger U)^T \succeq 0$ and $G_V = (V^\dagger V)^T \succeq 0$ for the column matrices $U = [\ket{u_1}, \dots, \ket{u_k}]$ and $V = [\ket{v_1}, \dots, \ket{v_k}]$). Since $\Tr(\ketbra{w_\alpha}{w_\beta}) = \braket{w_\beta}{w_\alpha} = (G_U + G_V)_{\alpha\beta}$ and $\Tr(P\ketbra{w_\alpha}{w_\beta}) = \braket{u_\beta}{u_\alpha} = (G_U)_{\alpha\beta}$, evaluating~\eqref{eq:lambda-qk} term by term yields
+\[
+M \;:=\; (\id_k \otimes \Lambda_{Q_k})(\ketbra{\Psi}{\Psi}) \;=\; (G_U + G_V) \otimes P + G_U \otimes P^\perp + \ketbra{v}{v} - \frac{1}{k}\ketbra{\Psi}{\Psi}.
+\]
+For any regularization parameter $\varepsilon > 0$, set $G_{U,\varepsilon} := G_U + \varepsilon I_k \succ 0$ and define the strictly positive block-diagonal operator on $\mathcal{H}_1 \oplus \mathcal{H}_2$,
+\[
+A_\varepsilon \;:=\; \big((G_{U,\varepsilon} + G_V) \otimes P\big) \;\oplus\; \big(G_{U,\varepsilon} \otimes P^\perp + \ketbra{v}{v}\big) \;\succ\; 0.
+\]
+By the Schur complement lemma, $M_\varepsilon := A_\varepsilon - \frac{1}{k}\ketbra{\Psi}{\Psi} \succeq 0$ if and only if $\bra{\Psi} A_\varepsilon^{-1} \ket{\Psi} \le k$. Exploiting $\mathcal{H}_1 \perp \mathcal{H}_2$, we evaluate the two orthogonal blocks separately:
+\begin{enumerate}[leftmargin=1.8em]
+\item On $\mathcal{H}_1$,
+\begin{align*}
+\bra{u} A_\varepsilon^{-1} \ket{u}
+&\;=\; \sum_{\alpha,\beta=1}^k \big((G_{U,\varepsilon} + G_V)^{-1}\big)_{\alpha\beta} \braket{u_\alpha}{u_\beta} \\
+&\;=\; \sum_{\alpha,\beta=1}^k \big((G_{U,\varepsilon} + G_V)^{-1}\big)_{\alpha\beta} (G_U)_{\beta\alpha} \;=\; \Tr\!\big((G_{U,\varepsilon} + G_V)^{-1} G_U\big).
+\end{align*}
+Since $(G_{U,\varepsilon} + G_V)^{-1} \succ 0$ and $G_{U,\varepsilon} - G_U = \varepsilon I_k \succ 0$, we have $\Tr((G_{U,\varepsilon} + G_V)^{-1} G_U) \le \Tr((G_{U,\varepsilon} + G_V)^{-1} G_{U,\varepsilon}) = \Tr((I_k + T_\varepsilon)^{-1})$, where $T_\varepsilon := G_{U,\varepsilon}^{-1/2} G_V G_{U,\varepsilon}^{-1/2} \succeq 0$.
+\item On $\mathcal{H}_2$, write $H_\varepsilon := G_{U,\varepsilon} \otimes P^\perp \succ 0$. By the Sherman and Morrison identity $(H_\varepsilon + \ketbra{v}{v})^{-1}\ket{v} = \frac{H_\varepsilon^{-1}\ket{v}}{1 + \bra{v}H_\varepsilon^{-1}\ket{v}}$,
+\begin{align*}
+\bra{v} A_\varepsilon^{-1} \ket{v} &\;=\; \frac{\bra{v} H_\varepsilon^{-1} \ket{v}}{1 + \bra{v} H_\varepsilon^{-1} \ket{v}}, \\
+\bra{v} H_\varepsilon^{-1} \ket{v} &\;=\; \sum_{\alpha,\beta=1}^k (G_{U,\varepsilon}^{-1})_{\alpha\beta} (G_V)_{\beta\alpha} \;=\; \Tr(G_{U,\varepsilon}^{-1} G_V) \;=\; \Tr(T_\varepsilon).
+\end{align*}
+\end{enumerate}
+Let $\lambda_1, \dots, \lambda_k \ge 0$ denote the eigenvalues of $T_\varepsilon \succeq 0$ and $S := \sum_{j=1}^k \lambda_j = \Tr(T_\varepsilon)$. Combining both blocks gives
+\[
+\bra{\Psi} A_\varepsilon^{-1} \ket{\Psi} \;\le\; \sum_{j=1}^k \frac{1}{1 + \lambda_j} + \frac{S}{1 + S} \;=\; k - \sum_{j=1}^k \frac{\lambda_j}{1 + \lambda_j} + \frac{\sum_{j=1}^k \lambda_j}{1 + \sum_{j=1}^k \lambda_j} \;\le\; k,
+\]
+because $\frac{\lambda_j}{1 + \lambda_j} \ge \frac{\lambda_j}{1 + \sum_{l=1}^k \lambda_l}$ term by term for every $j = 1, \dots, k$. Hence $M_\varepsilon \succeq 0$ for every $\varepsilon > 0$. Letting $\varepsilon \to 0^+$ yields $M \succeq 0$, proving that $\Lambda_{Q_k}$ is $k$-positive.
+
+Evaluating the Choi operator explicitly gives
+\begin{align*}
+W_{Q_k} &\;=\; \sum_{i,j=1}^d \ketbra{i}{j} \otimes \left(\delta_{ij} P + \bra{j}P\ket{i} P^\perp + P^\perp \ketbra{i}{j} P^\perp - \frac{1}{k}\ketbra{i}{j}\right) \\
+&\;=\; I_d \otimes P + P^T \otimes P^\perp + \ketbra{\Phi_{P^\perp}}{\Phi_{P^\perp}} - \frac{1}{k}\ketbra{\tilde{\Phi}_d^+}{\tilde{\Phi}_d^+},
+\end{align*}
+and substituting $I_d \otimes P = I_d \otimes I_d - I_d \otimes P^\perp$ produces~\eqref{eq:w-qk}. For any $\ket{\phi} = \sum_{\alpha=1}^k \ket{x_\alpha} \otimes \ket{y_\alpha}$ of Schmidt rank at most $k$, setting $\ket{x^*} := \sum_{\alpha=1}^k \ket{\alpha} \otimes \ket{x_\alpha^*}$ and $\ket{y} := \sum_{\alpha=1}^k \ket{\alpha} \otimes \ket{y_\alpha}$ (with complex conjugation in the computational basis) yields $\bra{\phi} W_{Q_k} \ket{\phi} = \bra{y}(\id_k \otimes \Lambda_{Q_k})(\ketbra{x^*}{x^*})\ket{y} \ge 0$, so $W_{Q_k} \in \mathcal{W}_k$. Finally, because local operations $(A^\dagger \otimes B^\dagger)$ cannot increase Schmidt rank, $(A \otimes B) W_{Q_k} (A \otimes B)^\dagger \in \mathcal{W}_k$ for all $A, B \in M_d(\mathbb{C})$.
+\end{proof}
+
+\section{All-Dimension Refutation of Clarisse Conjecture~II.2}
+\label{sec:c22-disproof}
+
+For any $k \ge 2$ and any local dimension $d \ge k + 2$, set $m := d - k \ge 2$ and consider the two-level Schmidt-spectrum pure state
+\begin{equation}
+\label{eq:psi-km}
+\ket{\psi_{k,m}(\epsilon)} \;:=\; \frac{1}{\sqrt{k + m\epsilon^2}}\left(\sum_{i=1}^k \ket{ii} + \epsilon \sum_{j=k+1}^{k+m} \ket{jj}\right), \qquad \epsilon > 0.
+\end{equation}
+We first derive an exact closed-form lower bound on Clarisse's Conjecture~II.2 threshold $\beta_{\mathrm{C22}}(\ket{\psi_{k,m}(\epsilon)}; k)$ across all $y \in \mathbb{R}_{\ge 0}^d$.
+
+\begin{lemma}[Exact Lower Bound on $\beta_{\mathrm{C22}}(\ket{\psi_{k,m}(\epsilon)}; k)$]
+\label{lem:c22-lb}
+For every $k \ge 2$, every $m \ge 2$, and every $0 < \epsilon \le \frac{1}{2k}$,
+\begin{equation}
+\label{eq:c22-lb}
+\beta_{\mathrm{C22}}(\ket{\psi_{k,m}(\epsilon)}; k) \;>\; \frac{k + m\epsilon^2}{k\epsilon}\Big(k^2 + (k - 1)\sqrt{k(k + 1)}\Big).
+\end{equation}
+Moreover, $\lim_{\epsilon \to 0^+} \epsilon\,\beta_{\mathrm{C22}}(\ket{\psi_{k,m}(\epsilon)}; k) = k^2 + (k - 1)\sqrt{k(k + 1)}$.
+\end{lemma}
+
+\begin{proof}
+Let $y \in \mathbb{R}_{\ge 0}^d$ be feasible in~\eqref{eq:beta-c22} for $\ket{\psi_{k,m}(\epsilon)}$. Set $X := \sum_{i=1}^k y_i \ge 0$, $Y := \sum_{j=k+1}^{k+m} y_j \ge 0$, $U := \sum_{i=1}^k y_i^2 \in [X^2/k, X^2]$, and $V := \sum_{j=k+1}^{k+m} y_j^2 \in [Y^2/m, Y^2]$. Multiplying numerator and denominator of~\eqref{eq:beta-c22} by $k + m\epsilon^2$, the objective equals $(k + m\epsilon^2)\frac{N}{D}$, where
+\[
+N \;=\; k(X + Y)^2 - (U + V), \qquad D \;=\; (X + \epsilon Y)^2 - k(U + \epsilon^2 V) \;>\; 0.
+\]
+Since $U \le X^2$, $V \le Y^2$, $0 < \epsilon < 1$, and $k \ge 2$, we have $(X, Y) \neq (0, 0)$, $N > 0$, and
+\begin{align*}
+kN - D &\;=\; k^2(X + Y)^2 - (X + \epsilon Y)^2 - k(1 - \epsilon^2)V \\
+&\;\ge\; (k^2 - 1)X^2 + 2(k^2 - \epsilon)XY + (k - 1)(k + \epsilon^2)Y^2 \;>\; 0.
+\end{align*}
+Consequently, $\frac{\partial}{\partial U}\left(\frac{N}{D}\right) = \frac{kN - D}{D^2} > 0$, while decreasing $U$ increases $D > 0$. Thus $N/D$ is strictly minimized over $U \in [X^2/k, X^2]$ at $U = X^2/k$ (where $y_1 = \dots = y_k = X/k$).
+
+At $U = X^2/k$, we have $N(V) = k(X + Y)^2 - \frac{X^2}{k} - V$ and $D(V) = 2\epsilon XY + \epsilon^2 Y^2 - k\epsilon^2 V$. Note that $Y > 0$ is forced by $D > 0$. Since $N(V)$ and $D(V)$ are affine in $V$, the ratio $N(V)/D(V)$ is monotone on the feasible subinterval of $V \in [Y^2/m, Y^2]$ where $D(V) > 0$, so its infimum is attained at one of the two endpoints $V = Y^2$ or $V = Y^2/m$. Let $L := k + (k - 1)\sqrt{\frac{k+1}{k}} = \frac{1}{k}(k^2 + (k-1)\sqrt{k(k+1)})$. We verify $\epsilon N/D > L$ at both endpoints:
+
+\emph{Endpoint 1 ($V = Y^2$, feasible iff $2X > (k - 1)\epsilon Y$).} Normalize $Y = 1$, set $t := X > \frac{k-1}{2}\epsilon$, and write $z := 2t - (k - 1)\epsilon > 0$, so $t = \frac{z + (k-1)\epsilon}{2} > \frac{z}{2}$. Because all numerator coefficients are positive, AM and GM yield
+\[
+\epsilon\frac{N}{D} \;=\; \frac{\frac{k^2 - 1}{k}t^2 + 2kt + (k - 1)}{z} \;>\; \frac{\frac{k^2 - 1}{4k}z^2 + kz + (k - 1)}{z} \;=\; k + \frac{k^2 - 1}{4k}z + \frac{k - 1}{z} \;\ge\; L.
+\]
+(Note that taking $t = \sqrt{k/(k+1)}$ and $\epsilon \to 0^+$ attains the limit $\lim_{\epsilon \to 0^+} \epsilon N/D = L$, establishing the stated asymptotic limit.)
+
+\emph{Endpoint 2 ($V = Y^2/m$, with $D = 2\epsilon XY + \epsilon^2(1 - k/m)Y^2 > 0$).}
+If $X = 0$ (feasible only when $m > k$), then $\epsilon N/D = \frac{k - 1/m}{\epsilon(1 - k/m)} > \frac{k}{\epsilon} \ge 2k^2 > L$, since $k - 1/m > k(1 - k/m)$ and $\sqrt{(k+1)/k} < 1 + \frac{1}{2k}$ implies
+\begin{equation}
+\label{eq:L-upper}
+L \;=\; k + (k - 1)\sqrt{\frac{k + 1}{k}} \;<\; k + (k - 1)\left(1 + \frac{1}{2k}\right) \;=\; 2k - \frac{1}{2} - \frac{1}{2k} \;<\; 2k \;\le\; 2k^2.
+\end{equation}
+If $X > 0$, normalize $Y = 1$ and set $t := X > 0$. Let $A := \frac{k^2 - 1}{k}$, $C := k - \frac{1}{m}$, and $c := \epsilon(1 - \frac{k}{m})$, so $\epsilon N/D = \frac{At^2 + 2kt + C}{2t + c}$ with $2t + c > 0$. If $m \le k$, then $c \le 0$ and $C > k - 1$, so $\epsilon N/D > \frac{At^2 + 2kt + (k-1)}{2t} \ge L$ by AM and GM. If $m > k$, then $c > 0$; completing the square in $t$ and using $(L - k)^2 = (k - 1)A$ gives
+\[
+At^2 + 2kt + C - L(2t + c) \;=\; A\left(t - \frac{L - k}{A}\right)^2 + \left(1 - \frac{1}{m}\right) - L\epsilon\left(1 - \frac{k}{m}\right).
+\]
+By~\eqref{eq:L-upper} and $\epsilon \le \frac{1}{2k}$, we have $L\epsilon < 1$, whence $(1 - \frac{1}{m}) - L\epsilon(1 - \frac{k}{m}) > (1 - \frac{1}{m}) - (1 - \frac{k}{m}) = \frac{k-1}{m} > 0$. Thus $\epsilon N/D > L$ at every feasible point, and multiplying by $(k + m\epsilon^2)/\epsilon$ proves~\eqref{eq:c22-lb}.
+\end{proof}
+
+We now apply Theorem~\ref{thm:block-trace} with the real diagonal projection $P = \sum_{i=1}^k \ketbra{i}{i}$ ($r = k$, $P^\perp = \sum_{j=k+1}^{k+m} \ketbra{j}{j}$) and diagonal local filtration $D(u, 1) := \operatorname{diag}(\underbrace{\sqrt{u}, \dots, \sqrt{u}}_{k}, \underbrace{1, \dots, 1}_{m})$ ($u > 0$), defining
+\begin{equation}
+\label{eq:wqk-filtered}
+W_{Q_k}(u, 1) \;:=\; \big(D(u, 1) \otimes D(u, 1)\big) W_{Q_k} \big(D(u, 1) \otimes D(u, 1)\big) \;\in\; \mathcal{W}_k.
+\end{equation}
+
+\begin{theorem}[Complete All-Dimension Refutation of Clarisse Conjecture~II.2]
+\label{thm:c22-disproof}
+For every integer $k \ge 2$ and every local dimension $d \ge k + 2$ ($m = d - k \ge 2$), the filtered block-trace witness~\eqref{eq:wqk-filtered} satisfies
+\begin{equation}
+\label{eq:beta-qk-exact}
+\begin{aligned}
+\beta_{Q_k}(k, m; \epsilon, u)
+&\;:=\; \frac{\Tr(W_{Q_k}(u, 1))}{-\bra{\psi_{k,m}(\epsilon)} W_{Q_k}(u, 1) \ket{\psi_{k,m}(\epsilon)}} \\
+&\;=\; \frac{(k + m\epsilon^2)\big[k(k^2 - 1)u^2 + 2k^2 m u + m(k - 1)\big]}{m\epsilon\big(2k u - m(k - 1)\epsilon\big)}
+\end{aligned}
+\end{equation}
+whenever $2k u > m(k - 1)\epsilon$. In particular:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \textbf{Universal finite-$\epsilon$ refutation.} At the explicit rational parameter $\epsilon = \frac{1}{10km}$ and $u_0 = \sqrt{\frac{m}{k(k+1)}}$,
+\[
+\beta_{\max}\!\big(\ket{\psi_{k,m}(\epsilon)}; k\big) \;\le\; \beta_{Q_k}\!\big(k, m; \epsilon, u_0\big) \;<\; \beta_{\mathrm{C22}}\!\big(\ket{\psi_{k,m}(\epsilon)}; k\big),
+\]
+refuting Clarisse's Conjecture~II.2 in every $(k, d)$ with $k \ge 2$ and $d \ge k + 2$.
+\item \textbf{Asymptotic $50\%$ violation.} As $\epsilon \to 0^+$, the optimal filtration $u_0 = \sqrt{m/(k(k+1))}$ yields
+\[
+\lim_{\epsilon \to 0^+} \frac{\beta_{Q_k}(k, m; \epsilon, u_0)}{\beta_{\mathrm{C22}}(\ket{\psi_{k,m}(\epsilon)}; k)} \;=\; \frac{k^2 + (k - 1)\sqrt{k(k + 1)/m}}{k^2 + (k - 1)\sqrt{k(k + 1)}} \;<\; 1,
+\]
+which tends to $\frac{k^2}{k^2 + (k-1)\sqrt{k(k+1)}}$ as $m \to \infty$ and to $1/2$ as $m, k \to \infty$.
+\item \textbf{Minimal exact rational certificate.} At $(k, m, d) = (2, 2, 4)$ and $\epsilon = 1/10$, setting $u = 3/4$ gives
+\begin{align*}
+\beta_{\max}\!\big(\ket{\psi_{2,2}(1/10)}; 2\big) &\;\le\; \beta_{Q_2}(2, 2; 1/10, 3/4) \;=\; \frac{14039}{224} \approx 62.6741 \\
+&\;<\; \frac{101}{10}(4 + \sqrt{6}) \approx 65.1398 \;<\; \beta_{\mathrm{C22}} \approx 69.0585.
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $P$ is real diagonal, $(P^\perp)^T = P^\perp$. Using~\eqref{eq:w-qk} with $D(u,1)^2 = u P + P^\perp$:
+\begin{itemize}[leftmargin=1.8em]
+\item $\Tr((D \otimes D)(I \otimes I - P^\perp \otimes P^\perp)(D \otimes D)) = (ku + m)^2 - m^2 = k^2 u^2 + 2kmu$,
+\item $\Tr((D \otimes D)\ketbra{\Phi_{P^\perp}}{\Phi_{P^\perp}}(D \otimes D)) = m$,
+\item $-\frac{1}{k}\Tr((D \otimes D)\ketbra{\tilde{\Phi}_d^+}{\tilde{\Phi}_d^+}(D \otimes D)) = -\frac{1}{k}(k u^2 + m) = -u^2 - \frac{m}{k}$.
+\end{itemize}
+Summing and multiplying by $k$ yields $k\Tr(W_{Q_k}(u,1)) = k(k^2 - 1)u^2 + 2k^2 m u + m(k - 1)$.
+
+Similarly, on the unnormalized vector $\ket{\tilde{\psi}} = \sum_{i=1}^k \ket{ii} + \epsilon\sum_{j=k+1}^{k+m} \ket{jj}$:
+\begin{itemize}[leftmargin=1.8em]
+\item $\bra{\tilde{\psi}}(D \otimes D)(I \otimes I - P^\perp \otimes P^\perp)(D \otimes D)\ket{\tilde{\psi}} = ku^2$,
+\item $\bra{\tilde{\psi}}(D \otimes D)\ketbra{\Phi_{P^\perp}}{\Phi_{P^\perp}}(D \otimes D)\ket{\tilde{\psi}} = (m\epsilon)^2 = m^2 \epsilon^2$,
+\item $-\frac{1}{k}\bra{\tilde{\psi}}(D \otimes D)\ketbra{\tilde{\Phi}_d^+}{\tilde{\Phi}_d^+}(D \otimes D)\ket{\tilde{\psi}} = -\frac{1}{k}(ku + m\epsilon)^2 = -ku^2 - 2mu\epsilon - \frac{m^2\epsilon^2}{k}$.
+\end{itemize}
+The $ku^2$ terms cancel identically, leaving $-k\bra{\tilde{\psi}} W_{Q_k}(u, 1) \ket{\tilde{\psi}} = m\epsilon(2ku - m(k - 1)\epsilon)$. Dividing $\Tr(W_{Q_k}(u, 1))$ by $-\bra{\psi_{k,m}(\epsilon)} W_{Q_k}(u, 1) \ket{\psi_{k,m}(\epsilon)} = -\frac{1}{k + m\epsilon^2}\bra{\tilde{\psi}} W_{Q_k}(u, 1) \ket{\tilde{\psi}}$ proves~\eqref{eq:beta-qk-exact}.
+
+For part (b), as $\epsilon \to 0^+$ we have $\epsilon \beta_{Q_k}(k, m; \epsilon, u) \to k^2 + \frac{k^2 - 1}{2m}u + \frac{k - 1}{2u}$, which is minimized at $u_0 = \sqrt{m/(k(k+1))}$ with value $k^2 + (k - 1)\sqrt{k(k+1)/m}$; combining with Lemma~\ref{lem:c22-lb} gives part (b).
+
+For part (a), set $\epsilon = \frac{1}{10km} \le \frac{1}{2k}$ and $u_0 = \sqrt{\frac{m}{k(k+1)}}$. Define $\delta := \frac{m(k - 1)\epsilon}{2k u_0} = \frac{(k - 1)\sqrt{k(k+1)}}{20 k^2 \sqrt{m}}$. Since $(k - 1)^2(k + 1) = k^3 - k^2 - k + 1 < k^3$ for all $k \ge 2$, we have $(k - 1)\sqrt{k(k+1)} < k^2$, and since $m \ge 2$ we get $\delta < \frac{1}{20\sqrt{2}} < \frac{1}{21}$. Thus $1 - \delta > \frac{20}{21} > 0$, so $2ku_0 > m(k - 1)\epsilon$, and~\eqref{eq:beta-qk-exact} gives
+\[
+\frac{k\epsilon}{k + m\epsilon^2}\,\beta_{Q_k}(k, m; \epsilon, u_0) \;=\; \frac{k^2 + (k - 1)\sqrt{k(k+1)/m}}{1 - \delta} \;<\; \frac{21}{20}\Big(k^2 + (k - 1)\sqrt{k(k+1)/m}\Big).
+\]
+Let $A_k := (k - 1)\sqrt{k(k+1)}$. Since $k = 2 + K$ ($K \ge 0$) satisfies $4(k - 1)^2(k + 1) - k^3 = 3K^3 + 14K^2 + 16K + 4 > 0$, we have $A_k > k^2 / 2$, so $k^2 + A_k < 3 A_k$. Using $m \ge 2$ and $\frac{1}{\sqrt{2}} < \frac{50}{71}$ (as $71^2 = 5041 > 5000 = 2 \cdot 50^2$),
+\[
+\frac{k^2 + A_k/\sqrt{m}}{k^2 + A_k} \;=\; 1 - \left(1 - \frac{1}{\sqrt{m}}\right)\frac{A_k}{k^2 + A_k} \;<\; 1 - \frac{21}{71}\cdot\frac{1}{3} \;=\; 1 - \frac{7}{71} \;<\; 1 - \frac{29}{300} \;<\; \frac{20}{21}.
+\]
+Multiplying by $\frac{21}{20}(k^2 + A_k)$ yields $\frac{k\epsilon}{k+m\epsilon^2}\beta_{Q_k}(k, m; \epsilon, u_0) < k^2 + A_k$, which by Lemma~\ref{lem:c22-lb} is strictly below $\frac{k\epsilon}{k+m\epsilon^2}\beta_{\mathrm{C22}}(\ket{\psi_{k,m}(\epsilon)}; k)$.
+
+For part (c), substituting $(k, m, \epsilon, u) = (2, 2, 1/10, 3/4)$ into~\eqref{eq:beta-qk-exact} gives $2ku - m(k-1)\epsilon = 3 - 1/5 = 14/5 > 0$, $k + m\epsilon^2 = 101/50$, and $k(k^2 - 1)u^2 + 2k^2 m u + m(k - 1) = \frac{27}{8} + 12 + 2 = \frac{139}{8}$, whence $\beta_{Q_2}(2, 2; 1/10, 3/4) = \frac{(101/50)(139/8)}{(1/5)(14/5)} = \frac{14039}{224}$. By Lemma~\ref{lem:c22-lb}, $\beta_{\mathrm{C22}} > \frac{101}{10}(4 + \sqrt{6})$. Subtracting $4$ from $\frac{10}{101}\cdot\frac{14039}{224} = \frac{1390}{224} = \frac{695}{112}$ gives $\frac{247}{112}$, and $247^2 = 61009 < 75264 = 6 \cdot 112^2$, proving $\frac{14039}{224} < \frac{101}{10}(4 + \sqrt{6})$.
+\end{proof}
+
+Table~\ref{tab:c22-grid} displays exact 50-digit evaluations of $\beta_{Q_k}$ against both the closed-form lower bound~\eqref{eq:c22-lb} and the exact numerical optimum $\beta_{\mathrm{C22}}$ across a broad grid of $(k, m, d)$. Note that when $d = k + 1$ ($m = 1$), $P^\perp$ has rank $1$, so $\ketbra{\Phi_{P^\perp}}{\Phi_{P^\perp}} = P^\perp \otimes P^\perp$ and $W_{Q_k}$ collapses identically to the isotropic witness $I_{d^2} - \frac{1}{k}\ketbra{\tilde{\Phi}_d^+}{\tilde{\Phi}_d^+}$.
+
+\begin{table}[t]
+\centering
+\caption{Exact refutation benchmarks for Clarisse Conjecture~II.2 (Theorem~\ref{thm:c22-disproof}) at $\epsilon = \frac{1}{10km}$, evaluated to 50-digit precision (\texttt{verify/hp\_check.py}). Here $\beta_{Q_k}^{\mathrm{opt}}$ optimizes~\eqref{eq:beta-qk-exact} over $u > 0$, $\beta_{\mathrm{C22,LB}}$ is the closed-form bound~\eqref{eq:c22-lb}, and $\beta_{\mathrm{C22}}^{\mathrm{exact}}$ is the exact global minimum of~\eqref{eq:beta-c22}.}
+\label{tab:c22-grid}
+\smallskip
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}rrrcccccccc@{}}
+\toprule
+$k$ & $m$ & $d$ & $\epsilon$ & $\lim \epsilon\beta_{\mathrm{C22}}$ & $\lim \epsilon\beta_{Q_k}$ & Asymp.\ ratio & $\beta_{Q_k}^{\mathrm{opt}}$ & $\beta_{\mathrm{C22,LB}}$ & $\beta_{\mathrm{C22}}^{\mathrm{exact}}$ & Finite ratio \\
+\midrule
+2 & 2 & 4 & $1/40$ & 6.449490 & 5.732051 & 0.888760 & 234.325451 & 258.140827 & 262.074102 & 0.894119 \\
+2 & 3 & 5 & $1/60$ & 6.449490 & 5.414214 & 0.839479 & 330.644733 & 387.130622 & 391.069203 & 0.845489 \\
+2 & 4 & 6 & $1/80$ & 6.449490 & 5.224745 & 0.810102 & 424.405393 & 516.120417 & 520.061687 & 0.816067 \\
+2 & 10 & 12 & $1/200$ & 6.449490 & 4.774597 & 0.740306 & 964.108190 & 1290.059186 & 1294.005360 & 0.745057 \\
+3 & 2 & 5 & $1/60$ & 15.928203 & 13.898979 & 0.872602 & 856.547955 & 955.869174 & 974.213239 & 0.879220 \\
+3 & 3 & 6 & $1/90$ & 15.928203 & 13.000000 & 0.816162 & 1195.803540 & 1433.715271 & 1452.075137 & 0.823514 \\
+3 & 10 & 13 & $1/300$ & 15.928203 & 11.190890 & 0.702583 & 3397.519766 & 4778.637949 & 4797.020403 & 0.708256 \\
+4 & 2 & 6 & $1/80$ & 29.416408 & 25.486833 & 0.866416 & 2098.971856 & 2353.496482 & 2402.735993 & 0.873576 \\
+4 & 10 & 14 & $1/400$ & 29.416408 & 20.242641 & 0.688141 & 8202.658010 & 11766.746999 & 11816.060769 & 0.694196 \\
+5 & 2 & 7 & $1/100$ & 46.908902 & 40.491933 & 0.863204 & 4173.683474 & 4691.077866 & 4793.699255 & 0.870660 \\
+5 & 10 & 15 & $1/500$ & 46.908902 & 31.928203 & 0.680643 & 16181.626941 & 23454.638786 & 23557.380253 & 0.686903 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sharp Resolution of Conjecture~II.1 on the Filtered Isotropic Cone}
+\label{sec:secular}
+
+We now show that across the entire diagonally filtered isotropic witness cone~\eqref{eq:diag-iso}, Clarisse's Conjecture~II.1 threshold $2(2k^2 - 1)$ holds unconditionally for every pure state in every dimension, and we uncover the exact discrete-versus-continuous mechanism behind it.
+
+\begin{theorem}[Sharp Filtered Isotropic Threshold and Discrete-Continuous Gap]
+\label{thm:secular}
+For every integer $k \ge 1$, every local dimension $d \ge 1$, and every pure state $\ket{\psi} = \sum_{i=1}^d b_i \ket{ii}$ ($\sum_i b_i^2 = 1$, $b_i \ge 0$),
+\begin{equation}
+\label{eq:c21-iso}
+\beta_{\mathrm{C22}}(\ket{\psi}; k) \;\ge\; 2(2k^2 - 1).
+\end{equation}
+For $k \ge 2$, equality holds if and only if $\ket{\psi}$ has exactly $2k$ equal nonzero Schmidt coefficients $b_i = (2k)^{-1/2}$ (i.e., $\ket{\psi}$ is locally unitarily equivalent to $\ket{\Phi_{2k}^+}$). For $k = 1$, equality holds if and only if $\ket{\psi}$ is locally unitarily equivalent to $\ket{\Phi_2^+}$.
+
+Furthermore, the continuous effective-dimension relaxation $\beta_{\mathrm{cont}}(m_{\mathrm{eff}}) := \frac{m_{\mathrm{eff}}(k m_{\mathrm{eff}} - 1)}{m_{\mathrm{eff}} - k}$ satisfies $\beta_{\mathrm{cont}}(m_{\mathrm{eff}}) < 2(2k^2 - 1)$ precisely on the open interval $m_{\mathrm{eff}} \in (2k - 1/k, 2k)$, attaining its minimum $\beta_{\mathrm{cont}}^*(k) = 2k^2 - 1 + 2k\sqrt{k^2 - 1}$ at $m_{\mathrm{eff}}^* = k + \sqrt{k^2 - 1}$ with exact discrete-minus-continuous gap
+\begin{equation}
+\label{eq:secular-gap}
+\Delta_k \;:=\; 2(2k^2 - 1) - \beta_{\mathrm{cont}}^*(k) \;=\; \frac{1}{2k^2 - 1 + 2k\sqrt{k^2 - 1}} \;>\; 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first reduce~\eqref{eq:c21-iso} to a single secular minimization over $t \in \mathbb{R}_{\ge 0}^d$. Fix any feasible $y \in \mathbb{R}_{\ge 0}^d$ in~\eqref{eq:beta-c22}, so $\Tr(W) = \frac{1}{k}(k(\sum y_i)^2 - \sum y_i^2) > 0$. Maximizing the denominator $q(b) := (\sum b_i y_i)^2 - k \sum b_i^2 y_i^2 = b^T (y y^T - k \operatorname{diag}(y_i^2)) b$ over all unit vectors $b \in \mathbb{R}^d$ ($\|b\|_2 = 1$) gives the largest eigenvalue $\mu_{\max}$ of the rank-one-minus-diagonal matrix $M_y := y y^T - k \operatorname{diag}(y_i^2)$. Because $y$ is feasible, $\mu_{\max} > 0$, so $\mu_{\max} + k y_i^2 > 0$ for every $i$. By the secular equation for $M_y v = \mu_{\max} v$, any eigenvector $v$ satisfies $v_i = \frac{y_i (\sum_j y_j v_j)}{\mu_{\max} + k y_i^2}$, which yields
+\[
+\sum_{i=1}^d \frac{y_i^2}{\mu_{\max} + k y_i^2} \;=\; 1.
+\]
+Setting $t_i := \sqrt{\frac{k}{\mu_{\max}}}\, y_i \ge 0$, we have $\frac{k y_i^2}{\mu_{\max} + k y_i^2} = \frac{t_i^2}{1 + t_i^2}$, so the secular constraint becomes $\sum_{i=1}^d \frac{t_i^2}{1 + t_i^2} = k$, while the objective becomes
+\[
+\frac{k\left(\sum_{i=1}^d y_i\right)^2 - \sum_{i=1}^d y_i^2}{\mu_{\max}} \;=\; \frac{1}{k}\left[k\left(\sum_{i=1}^d t_i\right)^2 - \sum_{i=1}^d t_i^2\right] \;=:\; \frac{1}{k}\, E(t).
+\]
+Thus~\eqref{eq:c21-iso} is equivalent to proving $E(t) := k S_1^2 - S_2 \ge 2k(2k^2 - 1)$ (where $S_1 := \sum_i t_i$, $S_2 := \sum_i t_i^2$) for every $d \ge k + 1$ and every $t \in \mathbb{R}_{\ge 0}^d$ obeying $G(t) := \sum_{i=1}^d \frac{t_i^2}{1 + t_i^2} = k$. Note that we may discard zero entries and assume $t_i > 0$ for $i = 1, \dots, n$ ($n \ge k + 1$).
+
+\emph{Case $k = 1$.} Here $E(t) = S_1^2 - S_2 = 2\sum_{1 \le i < j \le n} t_i t_j$ and $\sum_{i=1}^n \frac{t_i^2}{1 + t_i^2} = 1$. Reorder $t_1 \ge t_2 \ge \dots \ge t_n > 0$ ($n \ge 2$). If $t_1 t_2 \ge 1$, then $E(t) \ge 2 t_1 t_2 \ge 2$, with strict inequality whenever $n \ge 3$. If $t_1 t_2 < 1$, then for every $i \ge 2$ we have $t_1 \ge t_i$ and $t_1 t_i \le t_1 t_2 < 1$, whence
+\[
+t_1 t_i - \frac{t_i^2(1 + t_1^2)}{1 + t_i^2} \;=\; \frac{t_i(t_1 - t_i)(1 - t_1 t_i)}{1 + t_i^2} \;\ge\; 0.
+\]
+Multiplying $\sum_{i=1}^n \frac{t_i^2}{1 + t_i^2} = 1$ by $1 + t_1^2$ gives $\sum_{i=2}^n \frac{t_i^2(1 + t_1^2)}{1 + t_i^2} = 1$, so
+\[
+E(t) \;=\; 2\sum_{1 \le i < j \le n} t_i t_j \;\ge\; 2\sum_{i=2}^n t_1 t_i \;\ge\; 2\sum_{i=2}^n \frac{t_i^2(1 + t_1^2)}{1 + t_i^2} \;=\; 2,
+\]
+again strictly exceeding $2$ whenever $n \ge 3$ (as $\sum_{2 \le i < j} t_i t_j > 0$). Equality $E(t) = 2$ therefore requires $n = 2$ and $t_1 t_2 = 1$ (note also the equivalent boundary factorization $(1 + t_1^2)(1 + t_2^2) - t_1 t_2(2 + t_1^2 + t_2^2) = (1 - t_1 t_2)(1 - t_1 t_2 + t_1^2 + t_2^2)$), for which the unique maximizing eigenvector $b_i \propto \frac{t_i}{1 + t_i^2}$ satisfies $\frac{t_2}{1 + t_2^2} = \frac{1/t_1}{1 + 1/t_1^2} = \frac{t_1}{1 + t_1^2}$, i.e., $b_1 = b_2 = 1/\sqrt{2}$ ($\ket{\psi} \sim \ket{\Phi_2^+}$).
+
+\emph{Case $k \ge 2$.} Fix $n \ge k + 1$. Since $E(t) = k(\sum t_i)^2 - \sum t_i^2 \ge (k - 1)\sum t_i^2$ is coercive on the closed constraint set $\{t \in \mathbb{R}_{\ge 0}^n : G(t) = k\}$, a global minimizer $t^* \in \mathbb{R}_{\ge 0}^n$ exists. Discarding zero coordinates, assume $t_i^* > 0$ for $i = 1, \dots, r$ ($r \ge k + 1$, since each $\frac{t_i^2}{1+t_i^2} < 1$ and $G(t^*) = k$). Because $\nabla G(t^*) \neq 0$, the Lagrange multiplier condition for $\mathcal{L}(t) = E(t) - \lambda(G(t) - k)$ yields a scalar $\lambda \in \mathbb{R}$ such that for every $i = 1, \dots, r$,
+\[
+f_\lambda(t_i^*) \;:=\; t_i^*\left(1 + \frac{\lambda}{(1 + (t_i^*)^2)^2}\right) \;=\; k S_1.
+\]
+Here $\lambda > 0$, since $\lambda \le 0$ would imply $t_i^* \ge k S_1 > t_i^*$, a contradiction ($k \ge 2$, $r \ge 3$).
+
+Differentiating gives $f_\lambda'(t) = 1 + \lambda \frac{1 - 3t^2}{(1 + t^2)^3}$ and $f_\lambda''(t) = \frac{12\lambda t(t^2 - 1)}{(1 + t^2)^4}$. Because $f_\lambda'' < 0$ on $(0, 1)$ and $f_\lambda'' > 0$ on $(1, \infty)$, $f_\lambda'(t)$ decreases strictly on $(0, 1)$ from $1 + \lambda > 0$ to $1 - \lambda/4$, and increases strictly on $(1, \infty)$ from $1 - \lambda/4$ to $1$. Therefore $f_\lambda(t) = k S_1$ has at most three positive roots $0 < t_1 < t_2 < t_3$, with $f_\lambda'(t_1) \ge 0$, $f_\lambda'(t_2) \le 0$, and $f_\lambda'(t_3) \ge 0$; in particular, whenever three roots exist, $f_\lambda'(1) = 1 - \lambda/4 < 0$, so $t_1 < 1 < t_3$.
+
+We next constrain multiplicities via the second-order necessary condition. Since $\frac{\partial^2 \mathcal{L}}{\partial t_i \partial t_j} = 2k - 2 f_\lambda'(t_i)\delta_{ij}$, if two distinct indices satisfy $t_a^* = t_b^* = \tau$, then the perturbation $v = e_a - e_b$ is tangent to the constraint ($v \cdot \nabla G(t^*) = 0$) and has $\sum_i v_i = 0$, giving
+\[
+0 \;\le\; v^T \nabla^2 \mathcal{L}(t^*) v \;=\; -4 f_\lambda'(\tau) \;\implies\; f_\lambda'(\tau) \;\le\; 0.
+\]
+Hence any coordinate value occurring with multiplicity at least $2$ must satisfy $f_\lambda'(\tau) \le 0$, so only the middle root $t_2$ can be repeated (or all coordinates coincide at a single value when $f_\lambda$ is monotone).
+
+Moreover, no coordinate $t_+ > 1$ with $f_\lambda'(t_+) \ge 0$ (and in particular no root $t_3 > 1$) can occur at $t^*$. Indeed, $f_\lambda'(t_+) \ge 0$ implies $\lambda \le \frac{(1 + t_+^2)^3}{3t_+^2 - 1}$, whence
+\[
+k S_1 \;=\; f_\lambda(t_+) \;\le\; t_+\left(1 + \frac{1 + t_+^2}{3t_+^2 - 1}\right) \;=\; \frac{4 t_+^3}{3 t_+^2 - 1} \;<\; 2 t_+
+\]
+because $2t_+(3t_+^2 - 1) - 4t_+^3 = 2t_+(t_+^2 - 1) > 0$ for all $t_+ > 1$. This contradicts $k S_1 > k t_+ \ge 2 t_+$ (as $r \ge 3$).
+
+Consequently, at any global minimizer $t^*$, every positive coordinate takes at most two values: either all $r$ coordinates are equal, or there is a single smaller coordinate $a = t_1 \in (0, 1)$ (with $f_\lambda'(a) \ge 0$ and $\lambda > 4$, hence $p := \frac{a^2}{1 + a^2} \in (0, 1/2)$) and $m_0 := r - 1$ equal larger coordinates $b = t_2 > a$. Unifying both cases by allowing $p = 0$ (where $a = 0$ and $m_0 = r$ equal coordinates $b > 0$), we have $p \in [0, 1/2)$, $m_0 \frac{b^2}{1 + b^2} = k - p > k - 1/2$, and hence $m_0 \ge k$. Moreover, $a \le b$ implies $p \le \frac{k - p}{m_0}$, i.e., $p \le \frac{k}{m_0 + 1}$. We now treat the two regimes for $m_0$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Subcase A ($m_0 \ge 2k$).} Then $\frac{b^2}{1 + b^2} = \frac{k - p}{m_0} \le \frac{k}{2k} = \frac{1}{2}$, so $0 \le a \le b \le 1$, meaning every positive coordinate $t_i^* \in (0, 1]$. For every $t \in (0, 1]$, we have $1 + t^2 \le 2$ and $\frac{t}{2} - \frac{t^2}{1 + t^2} = \frac{t(1 - t)^2}{2(1 + t^2)} \ge 0$. Summing over $i = 1, \dots, r$ yields
+\[
+\frac{S_2}{2} \;\le\; \sum_{i=1}^r \frac{(t_i^*)^2}{1 + (t_i^*)^2} \;=\; k \;\le\; \frac{S_1}{2},
+\]
+whence $S_1 \ge 2k$, $S_2 \le 2k$, and therefore
+\[
+E(t^*) \;=\; k S_1^2 - S_2 \;\ge\; k(2k)^2 - 2k \;=\; 2k(2k^2 - 1),
+\]
+with equality if and only if every positive coordinate satisfies $t_i^* = 1$ (forcing $r = 2k$).
+
+\item \textbf{Subcase B ($k \le m_0 \le 2k - 1$).} Write $m_0 = 2k - 1 - s$ with $s \in \{0, 1, \dots, k - 1\}$. From $p = \frac{a^2}{1 + a^2} \in [0, 1/2)$ and $m_0 \frac{b^2}{1 + b^2} = k - p$, we have $a^2 = \frac{p}{1 - p}$ and $b^2 = \frac{k - p}{m_0 - k + p}$ (note $m_0 - k + p > 0$, as $m_0 = k$ forces $p > 0$). Expanding $E(t^*) = k(m_0 b + a)^2 - (m_0 b^2 + a^2)$ gives
+\[
+E(t^*) \;=\; m_0(k m_0 - 1)b^2 + 2k m_0 a b + (k - 1)a^2.
+\]
+For every $x \ge 0$, the identity $x(1 + x)^2 - 4x^2 = x(x - 1)^2 \ge 0$ implies $\sqrt{x} \ge \frac{2x}{1 + x}$. Applying this bound to $x_1 = a^2 = \frac{p}{1 - p}$ and $x_2 = b^2 = \frac{k - p}{m_0 - k + p}$ gives $a \ge 2p$ and $b \ge \frac{2(k - p)}{m_0}$, whence $2k m_0 a b \ge 8kp(k - p)$. Consequently, $E(t^*) \ge E_{\mathrm{rat}}(m_0, p)$, where
+\[
+E_{\mathrm{rat}}(m_0, p) \;:=\; \frac{m_0(k m_0 - 1)(k - p)}{m_0 - k + p} + 8kp(k - p) + \frac{(k - 1)p}{1 - p}.
+\]
+When $s = 0$ ($m_0 = 2k - 1$), direct algebraic factorization yields
+\[
+E_{\mathrm{rat}}(2k - 1, p) - 2k(2k^2 - 1) \;=\; \frac{k(1 - 2p)^2\big((2k - 3) + (1 - 2p)^2\big)}{2(1 - p)(k - 1 + p)} \;>\; 0
+\]
+for every $k \ge 2$ and every $p \in [0, 1/2)$. When $s \in \{1, \dots, k - 1\}$, exact algebraic factorization gives
+\[
+E_{\mathrm{rat}}(2k - 1 - s, p) - E_{\mathrm{rat}}(2k - 1, p) \;=\; \frac{s(k - p)\big[k(k - 1)(s + 2) - p(4k^2 - ks - 2k - 1)\big]}{(k - 1 + p)(k - 1 - s + p)}.
+\]
+Since $s \le k - 1$ and $k = 2 + K$ ($K \ge 0$), the coefficient of $-p$ satisfies $4k^2 - ks - 2k - 1 \ge 3k^2 - k - 1 = 3K^2 + 11K + 9 > 0$. Because $p < \frac{1}{2} < \frac{k}{2k - s}$, the bracket is strictly bounded below by its value at $p = \frac{k}{2k - s}$, which equals $\frac{k}{2k - s} Q(s)$ where
+\begin{align*}
+Q(s) &\;=\; -(k - 1)s^2 + (2k^2 - 3k + 2)s - (2k - 1) \\
+&\;=\; (k - 1 - s)\cdot 2(k - 1) + (s - 1)k^2 + (k - 1)(s - 1)(k - 1 - s) \;\ge\; 0
+\end{align*}
+for all $k \ge 2$ and all $1 \le s \le k - 1$. Thus $E(t^*) \ge E_{\mathrm{rat}}(2k - 1 - s, p) > E_{\mathrm{rat}}(2k - 1, p) > 2k(2k^2 - 1)$ strictly throughout Subcase B.
+\end{itemize}
+
+Combining Subcases A and B completes the proof of~\eqref{eq:c21-iso} and shows that for $k \ge 2$, equality holds if and only if $r = 2k$ and $t_1^* = \dots = t_{2k}^* = 1$, in which case the unique maximizing eigenvector of $M_y$ has $b_i \propto \frac{t_i^*}{1+(t_i^*)^2} = \frac{1}{2}$ for $i = 1, \dots, 2k$ (i.e., $\ket{\psi} \sim \ket{\Phi_{2k}^+}$).
+
+Finally, for the continuous effective-dimension relaxation $\beta_{\mathrm{cont}}(m) = \frac{m(km - 1)}{m - k}$ ($m > k$), clearing the denominator gives
+\[
+(m - k)\big(\beta_{\mathrm{cont}}(m) - 2(2k^2 - 1)\big) \;=\; km^2 - (4k^2 - 1)m + 2k(2k^2 - 1) \;=\; (m - 2k)\big(km - (2k^2 - 1)\big),
+\]
+which is strictly negative if and only if $m \in (2k - 1/k, 2k)$. Setting $\frac{d}{dm}\beta_{\mathrm{cont}}(m) = 0$ yields $(m - k)^2 = k^2 - 1$, i.e., $m_{\mathrm{eff}}^* = k + \sqrt{k^2 - 1}$, with value $\beta_{\mathrm{cont}}(m_{\mathrm{eff}}^*) = 2k^2 - 1 + 2k\sqrt{k^2 - 1}$. Using the Pell-type identity $(2k^2 - 1)^2 - 4k^2(k^2 - 1) = 1$, we obtain
+\begin{align*}
+\Delta_k &\;=\; 2(2k^2 - 1) - (2k^2 - 1 + 2k\sqrt{k^2 - 1}) \\
+&\;=\; (2k^2 - 1) - 2k\sqrt{k^2 - 1} \;=\; \frac{1}{2k^2 - 1 + 2k\sqrt{k^2 - 1}} \;>\; 0,
+\end{align*}
+establishing~\eqref{eq:secular-gap}.
+\end{proof}
+
+Figure~\ref{fig:secular} illustrates the continuous dip interval $(2k - 1/k, 2k)$ and the exact gap $\Delta_k \sim (4k^2)^{-1}$. Note why naive continuous relaxation arguments (such as applying Jensen's inequality directly to $u \mapsto u/(1-u)$ without preserving integer multiplicity) fail to prove Conjecture~II.1 even inside the isotropic witness cone: any continuous convex relaxation must dip at least $\Delta_k$ below $2(2k^2 - 1)$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_secular_gap.pdf}
+\caption{Discrete-versus-continuous mechanism in Theorem~\ref{thm:secular}. (a) Normalized continuous threshold $\beta_{\mathrm{cont}}(m_{\mathrm{eff}})/[2(2k^2 - 1)]$ as a function of $m_{\mathrm{eff}} - 2k$: the continuous minimum (crosses) dips below $1$ inside the open interval $(-1/k, 0)$ containing no integers, whereas every integer dimension (circles at $2k - 1$ and $2k$) remains at or above $1$. (b) Exact discrete-minus-continuous gap $\Delta_k = [2k^2 - 1 + 2k\sqrt{k^2 - 1}]^{-1}$ versus its asymptotic $1/(4k^2)$ law.}
+\label{fig:secular}
+\end{figure}
+
+\section{Universal Quadratic Schmidt Balls and Exact Two-Qutrit / Two-Ququart Thresholds}
+\label{sec:quadratic-ball}
+
+We now turn to the primal problem: constructing explicit convex decompositions of $I_{d_A d_B} + \beta \rho$ inside $\SN_k$. By convexity of $\SN_k$ and Schmidt decomposition, it suffices to consider a pure state $\ket{\psi} = \sum_{i=1}^d b_i \ket{ii}$ on $\mathbb{C}^d \otimes \mathbb{C}^d$ with $b_1 \ge b_2 \ge \dots \ge b_d > 0$ and $\sum_{i=1}^d b_i^2 = 1$ (any zero Schmidt coefficients or rectangular embedding $\mathbb{C}^{d_A} \otimes \mathbb{C}^{d_B}$ only adds product projectors $\ketbra{ij}{ij} \in \SN_1 \subseteq \SN_k$). If $d \le k$, then $\ket{\psi}$ already has Schmidt rank at most $k$, so $I_{d^2} + \beta\ketbra{\psi}{\psi} \in \SN_k$ for every $\beta \ge 0$; henceforth we assume $d \ge k + 1$.
+
+Our primal architecture splits the identity into two orthogonal budgets:
+\begin{equation}
+\label{eq:budget-split}
+I_{d^2} + (\beta_{\mathrm{diag}} + \beta_{\mathrm{off}})\ketbra{\psi}{\psi} \;=\; \left(\sum_{i=1}^d \ketbra{ii}{ii} + \beta_{\mathrm{diag}}\ketbra{\psi}{\psi}\right) + \left(\sum_{i \neq j} \ketbra{ij}{ij} + \beta_{\mathrm{off}}\ketbra{\psi}{\psi}\right).
+\end{equation}
+The off-diagonal budget is unlocked by the following finite Abelian phase-twirl lemma.
+
+\begin{lemma}[$\mathbb{Z}_3^d$ Phase-Twirl Rank-$k$ Lifting]
+\label{lem:phase-twirl}
+Let $\ket{\psi} = \sum_{i=1}^d b_i \ket{ii}$ ($b_i > 0$), let $\beta_{\mathrm{off}} \ge 0$, and let $\mu$ be a probability distribution over matrices $M \in \mathbb{C}^{d \times d}$ satisfying $\rank(M) \le k$ and $M_{ii} = \sqrt{\beta_{\mathrm{off}}}\, b_i$ for all $i = 1, \dots, d$. If $\mathbb{E}_{M \sim \mu}[|M_{ij}|^2] \le 1$ for every $i \neq j$, then
+\[
+\sum_{i \neq j} \ketbra{ij}{ij} + \beta_{\mathrm{off}}\ketbra{\psi}{\psi} \;\in\; \SN_k.
+\]
+\end{lemma}
+
+\begin{proof}
+For each matrix $M$, define $\ket{\Phi_M} := \sum_{i,j=1}^d M_{ij} \ket{ij} \in \mathbb{C}^d \otimes \mathbb{C}^d$, which has Schmidt rank $\rank(M) \le k$. Let $\omega := e^{2\pi i/3}$ and for $g = (g_1, \dots, g_d) \in \mathbb{Z}_3^d$ define the local diagonal unitary $U_g := \operatorname{diag}(\omega^{g_1}, \dots, \omega^{g_d})$. Since $(U_g \otimes U_g^*)$ preserves Schmidt rank, the uniform average
+\[
+\mathcal{T}(\ketbra{\Phi_M}{\Phi_M}) \;:=\; \frac{1}{3^d} \sum_{g \in \mathbb{Z}_3^d} (U_g \otimes U_g^*) \ketbra{\Phi_M}{\Phi_M} (U_g \otimes U_g^*)^\dagger
+\]
+belongs to $\SN_k$. Its $(ij, i'j')$-entry acquires the character average $\frac{1}{3^d}\sum_{g \in \mathbb{Z}_3^d} \omega^{g_i - g_j - g_{i'} + g_{j'}}$. The integer vector $v := e_i - e_j - e_{i'} + e_{j'} \in \mathbb{Z}^d$ has every coordinate in $\{-2, -1, 0, 1, 2\}$, so $v \equiv 0 \pmod{3}$ if and only if $v = 0$, which occurs precisely when ($i = j$ and $i' = j'$) or ($i \neq j$ and $(i', j') = (i, j)$). Hence
+\begin{align*}
+\mathcal{T}(\ketbra{\Phi_M}{\Phi_M})
+&\;=\; \sum_{i,i'=1}^d M_{ii}\overline{M_{i'i'}}\ketbra{ii}{i'i'} + \sum_{i \neq j} |M_{ij}|^2 \ketbra{ij}{ij} \\
+&\;=\; \beta_{\mathrm{off}}\ketbra{\psi}{\psi} + \sum_{i \neq j} |M_{ij}|^2 \ketbra{ij}{ij} \;\in\; \SN_k.
+\end{align*}
+Taking expectation over $M \sim \mu$ and adding the nonnegative product remainder $\sum_{i \neq j}(1 - \mathbb{E}_\mu[|M_{ij}|^2])\ketbra{ij}{ij} \in \SN_1 \subseteq \SN_k$ yields the claim.
+\end{proof}
+
+We now establish our main primal theorem in three parts: (a) a two-line exact diagonal identity, (b) the first dimension-independent quadratic Schmidt ball across all $d_A, d_B, k \ge 1$, and (c) exact sharp $d = 3$ and improved $d = 4$ thresholds at $k = 2$.
+
+\begin{theorem}[Universal Quadratic Schmidt Ball and Sharp Low-Dimensional Thresholds]
+\label{thm:quadratic-ball}
+Let $k \ge 1$ and $d_A, d_B \ge 1$ be arbitrary integers.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \textbf{Universal i.i.d.\ diagonal rank-$k$ identity.} For every pure state $\ket{\psi} = \sum_{i=1}^d b_i \ket{ii}$ ($b_i > 0$, $\sum_{i=1}^d b_i^2 = 1$), setting $\ket{\phi_{\mathbf{i}}} := \sum_{r=1}^k b_{i_r}^{-1} \ket{i_r i_r}$ ($\operatorname{SR}(\ket{\phi_{\mathbf{i}}}) \le k$) for each $\mathbf{i} = (i_1, \dots, i_k) \in \{1, \dots, d\}^k$ satisfies
+\begin{equation}
+\label{eq:iid-diag}
+\frac{1}{k}\sum_{i_1, \dots, i_k = 1}^d b_{i_1}^2 \cdots b_{i_k}^2 \ketbra{\phi_{\mathbf{i}}}{\phi_{\mathbf{i}}} \;=\; \sum_{i=1}^d \ketbra{ii}{ii} + (k - 1)\ketbra{\psi}{\psi} \;\in\; \SN_k.
+\end{equation}
+
+\item \textbf{First dimension-independent quadratic Schmidt ball.} For every normalized state $\rho$ on $\mathbb{C}^{d_A} \otimes \mathbb{C}^{d_B}$,
+\begin{equation}
+\label{eq:quad-ball}
+I_{d_A d_B} + (k^2 + 2k - 1)\rho \;\in\; \SN_k.
+\end{equation}
+
+\item \textbf{Exact sharp two-qutrit and constructive two-ququart Schmidt-2 balls.} For $k = 2$ and every normalized state $\rho$ on $\mathbb{C}^d \otimes \mathbb{C}^d$:
+\begin{align}
+d = 3 &: \quad I_9 + 15\rho \;\in\; \SN_2 \quad \text{(exact sharp, matching } \beta_{\max}(\ket{\Phi_3^+}; 2) = 15\text{)}, \label{eq:d3-sharp} \\
+d = 4 &: \quad I_{16} + \frac{38}{3}\rho \;\in\; \SN_2. \label{eq:d4-bloch}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).} Expand $\ketbra{\phi_{\mathbf{i}}}{\phi_{\mathbf{i}}} = \sum_{r,s=1}^k (b_{i_r} b_{i_s})^{-1} \ketbra{i_r i_r}{i_s i_s}$. For each of the $k$ diagonal terms $r = s$, summing over all indices except $i_r$ gives $\sum_{i_r=1}^d b_{i_r}^2 \cdot b_{i_r}^{-2} \ketbra{i_r i_r}{i_r i_r} = \sum_{i=1}^d \ketbra{ii}{ii}$. For each of the $k(k - 1)$ off-diagonal pairs $r \neq s$, summing over all remaining indices gives $\sum_{i_r, i_s=1}^d b_{i_r} b_{i_s} \ketbra{i_r i_r}{i_s i_s} = \ketbra{\psi}{\psi}$. Dividing by $k$ proves~\eqref{eq:iid-diag}.
+
+\emph{Proof of (b).} As noted above, by convexity and Schmidt decomposition it suffices to prove $I_{d^2} + (k^2 + 2k - 1)\ketbra{\psi}{\psi} \in \SN_k$ for $\ket{\psi} = \sum_{i=1}^d b_i \ket{ii}$ with $b_1 \ge \dots \ge b_d > 0$, $\sum_{i=1}^d b_i^2 = 1$, and $d \ge k + 1$. By part (a) and~\eqref{eq:budget-split}, it remains to prove via Lemma~\ref{lem:phase-twirl} that $\beta_{\mathrm{off}} = k(k + 1)$ is admissible (giving $\beta_{\mathrm{diag}} + \beta_{\mathrm{off}} = (k - 1) + k(k + 1) = k^2 + 2k - 1$).
+
+Partition $\{1, \dots, d\} = T \cup T^c$ with $T = \{1, \dots, k\}$ and $T^c = \{k + 1, \dots, d\}$ ($m := d - k \ge 1$). Set $S_1 := \sum_{i=1}^k b_i^{-1}$, $S_2 := \sum_{i=1}^k b_i^{-2}$, and for $i \in T, j \in T^c$ define $w_{ij} := \frac{b_i^{-1}}{S_1} b_j > 0$, so $\sum_{i=1}^k w_{ij} = b_j$. For each Rademacher sign matrix $s = (s_{ij}) \in \{\pm 1\}^{k \times m}$, define $X(s) := [\operatorname{diag}(\sqrt{b_1}, \dots, \sqrt{b_k}) \mid C(s)] \in \mathbb{R}^{k \times d}$ with $C(s)_{ij} := s_{ij}\sqrt{w_{ij}}$, and set
+\[
+M(s) \;:=\; \sqrt{\beta_{\mathrm{off}}}\, X(s)^T X(s) \;=\; \sqrt{\beta_{\mathrm{off}}}
+\begin{pmatrix}
+A & B(s) \\
+B(s)^T & B(s)^T A^{-1} B(s)
+\end{pmatrix} \in \mathbb{R}^{d \times d},
+\]
+where $A = \operatorname{diag}(b_1, \dots, b_k)$ and $B(s)_{ij} = s_{ij}\sqrt{b_i w_{ij}}$. Immediately $\rank(M(s)) \le k$, $M(s)_{ii} = \sqrt{\beta_{\mathrm{off}}}\, b_i$ for $i \in T$, and $M(s)_{jj} = \sqrt{\beta_{\mathrm{off}}}\sum_{i=1}^k w_{ij} = \sqrt{\beta_{\mathrm{off}}}\, b_j$ for $j \in T^c$. Averaging uniformly over all $2^{km}$ sign matrices $s \in \{\pm 1\}^{k \times m}$:
+\begin{itemize}[leftmargin=1.8em]
+\item For $i \neq i' \in T$: $M(s)_{ii'} = 0$.
+\item For $i \in T$ and $j \in T^c$: $|M(s)_{ij}|^2 = \beta_{\mathrm{off}}\, b_i w_{ij} = \beta_{\mathrm{off}}\, \frac{b_j}{S_1}$.
+\item For $j \neq j' \in T^c$ (when $m \ge 2$): $M(s)_{jj'} = \sqrt{\beta_{\mathrm{off}}}\sum_{i=1}^k s_{ij} s_{ij'} \sqrt{w_{ij} w_{ij'}}$. By sign orthogonality $\mathbb{E}_s[s_{i_1 j} s_{i_1 j'} s_{i_2 j} s_{i_2 j'}] = \delta_{i_1 i_2}$,
+\[
+\mathbb{E}_s\big[|M(s)_{jj'}|^2\big] \;=\; \beta_{\mathrm{off}}\sum_{i=1}^k w_{ij} w_{ij'} \;=\; \beta_{\mathrm{off}}\, \frac{b_j b_{j'} S_2}{S_1^2}.
+\]
+\end{itemize}
+
+We now bound $F_1 := \max_{j \in T^c} \frac{b_j}{S_1}$ and $F_2 := \max_{j \neq j' \in T^c} \frac{b_j b_{j'} S_2}{S_1^2}$:
+\begin{enumerate}[leftmargin=1.8em]
+\item \emph{Bound on $F_1$.} Let $A_0 := \sum_{i=1}^k b_i^2 \in (0, 1)$. Convexity of $t \mapsto t^{-1/2}$ on $(0, \infty)$ yields $S_1 = \sum_{i=1}^k (b_i^2)^{-1/2} \ge k (A_0 / k)^{-1/2} = k^{3/2} A_0^{-1/2}$. Because $b_1 \ge \dots \ge b_k \ge b_j$ and $A_0 + b_j^2 \le 1$, we have $b_j^2 \le \min(A_0 / k, 1 - A_0)$. Since $\frac{k}{k+1} \ge \frac{1}{2}$ for all $k \ge 1$, the product $A_0 \min(A_0/k, 1 - A_0)$ is maximized over $A_0 \in (0, 1)$ at $A_0 = \frac{k}{k+1}$ with value $\frac{k}{(k+1)^2}$. Therefore
+\[
+\frac{b_j}{S_1} \;\le\; \frac{b_j A_0^{1/2}}{k^{3/2}} \;\le\; \frac{\sqrt{k/(k+1)^2}}{k^{3/2}} \;=\; \frac{1}{k(k + 1)}.
+\]
+\item \emph{Bound on $F_2$ (when $m \ge 2$).} Fix $j \neq j' \in T^c$. If $k = 1$, then $S_2/S_1^2 = 1$, and $b_1 \ge b_j, b_{j'}$ implies $3 b_j b_{j'} \le b_1^2 + b_j^2 + b_{j'}^2 \le 1$, so $\frac{b_j b_{j'} S_2}{S_1^2} \le \frac{1}{3} = \frac{1}{k(k+2)} < \frac{1}{k(k+1)}$. If $k \ge 2$, let $c := \sqrt{b_j b_{j'}} > 0$. By AM and GM, $2c^2 \le b_j^2 + b_{j'}^2 \le 1 - A_0$, and $b_i \ge b_k \ge c$ for all $i \in T$. Setting $u_i := c / b_i \in (0, 1]$ and $s_0 := \sum_{i=1}^k u_i \in (0, k]$, we have $S_1 = c^{-1} s_0$ and $S_2 = c^{-2}\sum_{i=1}^k u_i^2 \le c^{-2} s_0$, hence $\frac{S_2}{S_1^2} \le \frac{1}{s_0}$. By convexity of $u \mapsto u^{-2}$ on $(0, \infty)$,
+\[
+c^{-2} - 2 \;\ge\; c^{-2} A_0 \;=\; \sum_{i=1}^k u_i^{-2} \;\ge\; k\left(\frac{s_0}{k}\right)^{-2} \;=\; \frac{k^3}{s_0^2} \;\implies\; c^2 \;\le\; \frac{s_0^2}{k^3 + 2 s_0^2}.
+\]
+Consequently, $\frac{b_j b_{j'} S_2}{S_1^2} \le \frac{c^2}{s_0} \le \frac{s_0}{k^3 + 2 s_0^2} \le \frac{1}{k(k + 2)} < \frac{1}{k(k + 1)}$, because
+\[
+k^3 + 2 s_0^2 - k(k + 2) s_0 \;=\; (k - s_0)(k^2 - 2 s_0) \;\ge\; 0
+\]
+for every $k \ge 2$ and every $s_0 \in (0, k]$ (as $k^2 - 2 s_0 \ge k(k - 2) \ge 0$).
+\end{enumerate}
+Thus $\max(F_1, F_2) \le \frac{1}{k(k+1)}$, so Lemma~\ref{lem:phase-twirl} holds at $\beta_{\mathrm{off}} = k(k + 1)$, proving~\eqref{eq:quad-ball}.
+
+\emph{Proof of (c).} Fix $k = 2$ and $d \in \{3, 4\}$. As before, we may assume $b_1, \dots, b_d > 0$ with $\sum_{i=1}^d b_i^2 = 1$ (if any $b_i = 0$, the state reduces to dimension $d - 1$, where $d = 2$ is trivial and $d = 3$ gives $15 > 38/3$). We upgrade both terms in~\eqref{eq:budget-split}:
+
+\emph{Diagonal budget (scaled-diagonally-dominant / factor-width-2 bound).} For any $d \ge 3$ and $\gamma > 0$, consider the real symmetric matrix $R := I_d + \gamma b b^T$ ($R_{ii} = 1 + \gamma b_i^2$, $R_{ij} = \gamma b_i b_j$ for $i \neq j$). Set $x_i := \frac{b_i}{1 + 2\gamma b_i^2} > 0$ and $S(\gamma) := \sum_{j=1}^d \frac{\gamma b_j^2}{1 + 2\gamma b_j^2}$. Direct computation gives
+\[
+R_{ii} x_i - \sum_{j \neq i} R_{ij} x_j \;=\; b_i\left(1 - \frac{\gamma b_i^2}{1 + 2\gamma b_i^2}\right) - b_i\left(S(\gamma) - \frac{\gamma b_i^2}{1 + 2\gamma b_i^2}\right) \;=\; b_i\big(1 - S(\gamma)\big).
+\]
+Because $t \mapsto \frac{\gamma t}{1 + 2\gamma t}$ is concave on $[0, \infty)$ (second derivative $-\frac{4\gamma^2}{(1+2\gamma t)^3} < 0$), Jensen's inequality gives $S(\gamma) \le d \cdot \frac{\gamma/d}{1 + 2\gamma/d} = \frac{\gamma}{1 + 2\gamma/d}$. At $\gamma = \frac{d}{d - 2}$, we obtain $S(\gamma) \le 1$, so $R_{ii} x_i \ge \sum_{j \neq i} R_{ij} x_j$ for every $i$. Writing the explicit identity
+\[
+R \;=\; \sum_{1 \le i < j \le d} R_{ij}\left(\sqrt{\frac{x_j}{x_i}}\, e_i + \sqrt{\frac{x_i}{x_j}}\, e_j\right)\left(\sqrt{\frac{x_j}{x_i}}\, e_i + \sqrt{\frac{x_i}{x_j}}\, e_j\right)^T + \sum_{i=1}^d \left(R_{ii} - \frac{1}{x_i}\sum_{j \neq i} R_{ij} x_j\right) e_i e_i^T
+\]
+expresses $R$ as a nonnegative linear combination of rank-$1$ matrices of support size at most $2$, whose lifting to $\mathbb{C}^d \otimes \mathbb{C}^d$ proves $\sum_{i=1}^d \ketbra{ii}{ii} + \frac{d}{d - 2}\ketbra{\psi}{\psi} \in \SN_2$. Thus $\beta_{\mathrm{diag}} = 3$ for $d = 3$ and $\beta_{\mathrm{diag}} = 2$ for $d = 4$.
+
+\emph{Off-diagonal budget (Bloch-sphere projection frame).} The continuous map $g(L) := \sum_{i=1}^d \frac{L b_i^2}{1 + L b_i^2}$ increases strictly from $g(0) = 0$ to $\lim_{L \to \infty} g(L) = d > 1$, so there is a unique $L > 0$ with $g(L) = 1$. By concavity of $t \mapsto \frac{Lt}{1 + Lt}$ on $[0, \infty)$ and Jensen's inequality, $1 = g(L) \le \frac{L}{1 + L/d}$, whence $L \ge \frac{d}{d - 1}$. Define the unit vector $u \in \mathbb{R}^d$ by $u_i := \sqrt{\frac{L b_i^2}{1 + L b_i^2}}$, let $P_{u^\perp} := I_d - u u^T$ be the orthogonal projection onto the $(d - 1)$-dimensional hyperplane $u^\perp \subset \mathbb{R}^d$, and normalize its columns to unit vectors $v_i := P_{u^\perp} e_i / \sqrt{1 - u_i^2} \in u^\perp$. For $i \neq j$,
+\[
+\langle v_i, v_j \rangle \;=\; \frac{-u_i u_j}{\sqrt{1 - u_i^2}\sqrt{1 - u_j^2}} \;=\; -\sqrt{\frac{u_i^2}{1 - u_i^2}}\sqrt{\frac{u_j^2}{1 - u_j^2}} \;=\; -L b_i b_j.
+\]
+Because $d \in \{3, 4\}$ implies $\dim(u^\perp) = d - 1 \le 3$, we embed $u^\perp$ isometrically into the qubit Bloch space $\mathbb{R}^3$ and choose pure qubit vectors $\ket{q_1}, \dots, \ket{q_d} \in \mathbb{C}^2$ with Bloch vectors $v_1, \dots, v_d \in S^2$, i.e., $\ketbra{q_i}{q_i} = \frac{1}{2}(I_2 + v_i \cdot \vec{\sigma})$. Then $|\braket{q_i}{q_j}|^2 = \frac{1 + \langle v_i, v_j \rangle}{2}$, which equals $1$ for $i = j$ and $\frac{1 - L b_i b_j}{2}$ for $i \neq j$.
+
+Define $M \in \mathbb{C}^{d \times d}$ by $M_{ij} := \sqrt{\beta_{\mathrm{off}}\, b_i b_j}\, \braket{q_i}{q_j}$. Then $M = \sqrt{\beta_{\mathrm{off}}}\, Q^\dagger Q$ where $Q \in \mathbb{C}^{2 \times d}$ has columns $\sqrt{b_i}\ket{q_i}$, so $\rank(M) \le 2$ and $M_{ii} = \sqrt{\beta_{\mathrm{off}}}\, b_i$. For every $i \neq j$, setting $z := b_i b_j > 0$,
+\[
+|M_{ij}|^2 \;=\; \beta_{\mathrm{off}}\, \frac{z(1 - Lz)}{2} \;\le\; \frac{\beta_{\mathrm{off}}}{8L},
+\]
+since $\frac{1}{8L} - \frac{z(1 - Lz)}{2} = \frac{(1 - 2Lz)^2}{8L} \ge 0$. Taking $\beta_{\mathrm{off}} = 8L \ge \frac{8d}{d - 1}$ guarantees $|M_{ij}|^2 \le 1$ for all $i \neq j$. Lemma~\ref{lem:phase-twirl} and~\eqref{eq:budget-split} therefore yield $\beta_{\mathrm{tot}} = \frac{d}{d - 2} + \frac{8d}{d - 1}$, which equals $3 + 12 = 15$ for $d = 3$ and $2 + \frac{32}{3} = \frac{38}{3}$ for $d = 4$, proving~\eqref{eq:d3-sharp} and~\eqref{eq:d4-bloch}.
+\end{proof}
+
+\subsection{Operational Corollaries: Distillability and Spectral Schmidt-Number Bounds}
+
+Combining Theorem~\ref{thm:quadratic-ball} with Proposition~II.1 of Clarisse~\cite{Clarisse2006} and Lemma~1 of Abellanet-Vidal, M\"uller-Rigat, and Rico~\cite{AbellanetVidal2026} yields two immediate operational corollaries.
+
+\begin{corollary}[Unconditional 1-Distillability Criteria]
+\label{cor:distill}
+Let $\rho$ be a normalized bipartite state on $\mathbb{C}^{d_A} \otimes \mathbb{C}^{d_B}$ with partial transpose $\rho^{T_B}$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \textbf{Dimension-independent criterion.} For arbitrary $d_A, d_B \ge 2$, if $\lambda_{\min}(\rho^{T_B}) < -1/7$, then $\rho$ is 1-distillable.
+\item \textbf{Two-qutrit and two-ququart criteria.} If $d_A = d_B = 3$ and $\lambda_{\min}(\rho^{T_B}) < -1/15$, or if $d_A = d_B = 4$ and $\lambda_{\min}(\rho^{T_B}) < -3/38$, then $\rho$ is 1-distillable.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Let $\ket{\psi}$ be a normalized eigenvector of $\rho^{T_B}$ corresponding to $\lambda := \lambda_{\min}(\rho^{T_B}) < -1/\beta$, where $\beta = 7$ in general (Theorem~\ref{thm:quadratic-ball}(b) at $k = 2$), $\beta = 15$ for $d_A = d_B = 3$, and $\beta = 38/3$ for $d_A = d_B = 4$ (Theorem~\ref{thm:quadratic-ball}(c)). Then $W := I_{d_A d_B} + \beta\ketbra{\psi}{\psi} \in \SN_2$, and $\Tr(W \rho^{T_B}) = \Tr(\rho^{T_B}) + \beta\bra{\psi}\rho^{T_B}\ket{\psi} = 1 + \beta\lambda < 0$. Expanding $W = \sum_\ell \ketbra{\phi_\ell}{\phi_\ell}$ with $\operatorname{SR}(\ket{\phi_\ell}) \le 2$ implies $\bra{\phi_\ell}\rho^{T_B}\ket{\phi_\ell} < 0$ for at least one $\ell$, which certifies 1-distillability~\cite{Clarisse2006}.
+\end{proof}
+
+\begin{corollary}[Quadratic Upgrade of \textit{Quantum}~\textbf{10}, 2260 (2026), Theorem~5]
+\label{cor:quantum2026}
+Let $\rho$ be a normalized state on $\mathbb{C}^N \otimes \mathbb{C}^M$ ($D = NM \ge 2$) with nondecreasingly ordered eigenvalues $\lambda_0 \le \lambda_1 \le \dots \le \lambda_{D-1}$ ($\sum_{i=0}^{D-1}\lambda_i = 1$). For any integer $k \ge 1$, set $c := \lceil \frac{D - 1}{k(k + 2)} \rceil \in \{1, \dots, D - 1\}$. If
+\begin{equation}
+\label{eq:quantum-upgrade}
+\lambda_0 \;\ge\; \frac{1}{D + k^2 + 2k - 1}
+\qquad \text{or} \qquad
+k(k + 2)\sum_{i=0}^{c - 1} \lambda_i + \big[D - k(k + 2)c + k^2 + 2k - 1\big]\lambda_c \;\ge\; 1,
+\end{equation}
+then $U\rho U^\dagger \in \SN_k$ for every global unitary $U \in U(D)$ (i.e., $\rho \in \SNFS_k$).
+\end{corollary}
+
+\begin{proof}
+By Gurvits and Barnum~\cite{GurvitsBarnum2002}, $I_D - \sigma \in \SEP \subseteq \SN_k$ for every normalized state $\sigma$ ($\alpha_- = -1$), while Theorem~\ref{thm:quadratic-ball}(b) gives $I_D + (k^2 + 2k - 1)\sigma \in \SN_k$ ($\alpha_+ = k^2 + 2k - 1$). Substituting $\alpha_- = -1$ and $\alpha_+ = k^2 + 2k - 1$ (so $\alpha_+ + 1 = k(k + 2) \ge 3$, ensuring $1 \le c \le D - 1$ for all $D \ge 2$) into Lemma~1 and Theorem~1 of Abellanet-Vidal, M\"uller-Rigat, and Rico~\cite{AbellanetVidal2026} directly yields~\eqref{eq:quantum-upgrade}.
+\end{proof}
+
+Table~\ref{tab:balls} compares the discrete secular barrier (Theorem~\ref{thm:secular}), its continuous relaxation, our universal quadratic Schmidt ball (Theorem~\ref{thm:quadratic-ball}(b)), and the prior linear guarantee across $k \in \{1, 2, 3, 4, 5, 10\}$.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of Schmidt-ball thresholds and discrete-continuous secular gaps (Theorems~\ref{thm:secular} and~\ref{thm:quadratic-ball}) across $k$. At $k = 2$, Theorem~\ref{thm:quadratic-ball}(c) additionally certifies the exact sharp $d = 3$ ball $\beta = 15$ and the constructive $d = 4$ ball $\beta = 38/3 \approx 12.666667$.}
+\label{tab:balls}
+\smallskip
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$k$ & $m_{\mathrm{eff}}^*$ & $\beta_{\mathrm{cont}}^*(k)$ & $2(2k^2 - 1)$ & Gap $\Delta_k$ & Thm.~\ref{thm:quadratic-ball}(b) & Prior~\cite{Lewenstein2016,AbellanetVidal2026} \\
+\midrule
+1 & 1.000000 & 1.000000 & 2 & 1.000000 & 2 & 2 \\
+2 & 3.732051 & 13.928203 & 14 & 0.071797 & 7 & 3 \\
+3 & 5.828427 & 33.970563 & 34 & 0.029437 & 14 & 4 \\
+4 & 7.872983 & 61.983867 & 62 & 0.016133 & 23 & 5 \\
+5 & 9.898979 & 97.989795 & 98 & 0.010205 & 34 & 6 \\
+10 & 19.949874 & 397.997487 & 398 & 0.002513 & 119 & 11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Five-Layer Machine Verification and Pure-\texorpdfstring{\texttt{Init}}{Init} Lean~4 Formalization}
+\label{sec:verification}
+
+Every algebraic identity, rational inequality, high-precision table entry, and explicit matrix decomposition in this paper is independently verified across five machine-checked layers in the companion repository (\url{https://github.com/lluiseriksson/clarisse-schmidt-balls-resolution}):
+
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{Layer 1: Zero-float exact verifier (\texttt{verify/verify\_zero\_float.py}).} An AST-audited Python script with zero floating-point literals, calls, or imports (\texttt{AST\_AUDIT = (0, 0, 0)}), using only Python's exact \texttt{fractions.Fraction} and \texttt{sympy}. It verifies: (C01) symbolic Choi trace and expectation formulas for $W_{Q_k}$ plus $1554$ rational nonnegative tuples for the Theorem~\ref{thm:block-trace} subadditivity inequality; (C02) the exact cleared-integer $(k,m) = (2,2)$ benchmark $247^2 = 61009 < 75264 = 6 \cdot 112^2$, the shifted polynomial identity $4(k-1)^2(k+1) - k^3 = 3K^3 + 14K^2 + 16K + 4$, and $16$ exact rational $(k,m)$ finite-$\epsilon$ certificates; (C03) all nine symbolic identities of Theorem~\ref{thm:secular}; (C04) exact rational matrix verification of the i.i.d.\ diagonal identity~\eqref{eq:iid-diag} and Rademacher sign-orthogonality over all $2^{km}$ sign patterns on five non-uniform rational unit vectors; and (C05) exact concavity, quadratic maximum, and rational FW2/Bloch-frame certificates for $d \in \{3, 4\}$.
+\item \textbf{Layer 2: 50-digit multiprecision check (\texttt{verify/hp\_check.py}).} Uses \texttt{mpmath} at 50 decimal digits to verify every numerical entry in Tables~\ref{tab:c22-grid} and~\ref{tab:balls} as well as the $(2, 2, 1/10)$ benchmark (\texttt{HP\_ALL\_PASS}).
+\item \textbf{Layer 3: Adversarial \texttt{pytest} suite (\texttt{tests/test\_suite.py}).} Runs $9$ unit and adversarial tests under \texttt{pytest -q -W error}, including full $d^2 \times d^2$ explicit matrix reconstructions of $I_{16} + 7\ketbra{\psi}{\psi} \in \SN_2$, $I_9 + 15\ketbra{\psi}{\psi} \in \SN_2$, and $I_{16} + \frac{38}{3}\ketbra{\psi}{\psi} \in \SN_2$ via finite $\mathbb{Z}_3^d$ twirling, plus negative controls confirming that $W_{Q_k}$ has no negative expectation on random Schmidt-rank-$\le k$ states and that $I_9 + 15.01\ketbra{\Phi_3^+}{\Phi_3^+} \notin \SN_2$.
+\item \textbf{Layer 4: Pure-\texttt{Init} Lean~4.36.0 formalization (\texttt{lean/ClarisseSchmidtBalls.lean}).} Formalizes $16$ core universal algebraic theorems across Theorems~\ref{thm:block-trace} through~\ref{thm:quadratic-ball} with zero Mathlib, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero compiler warnings (\texttt{lake build -{}-wfail}), and independent kernel verification via \texttt{leanchecker -{}-fresh}. As detailed honestly in Table~\ref{tab:lean}, every theorem uses only standard Lean kernel axioms within $\{\texttt{propext}, \texttt{Quot.sound}\}$ (with \texttt{c22\_refutation\_benchmark\_k2\_m2} using $\emptyset$ and zero use of \texttt{Classical.choice}).
+\item \textbf{Layer 5: Automated TeX-to-code parity (\texttt{scripts/check\_tex\_parity.py}).} Parses all numerical cells of Tables~\ref{tab:c22-grid} and~\ref{tab:balls} directly from \texttt{paper/main.tex} and verifies exact digit-by-digit agreement against Layers~1 and~2.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Honest coverage and kernel axiom ledger for \texttt{lean/ClarisseSchmidtBalls.lean} (Lean~4.36.0, pure \texttt{Init}, audited by \texttt{AuditAxioms.lean} and \texttt{leanchecker -{}-fresh}). Analytic steps (Schur complement, Sherman and Morrison, Jensen concavity, Bloch embedding, and KKT coercivity) are proved analytically in Sections~\ref{sec:block-trace} to~\ref{sec:quadratic-ball} and cross-checked in Layers~1 to~3; Lean formally certifies the core universal discrete and algebraic inequalities.}
+\label{tab:lean}
+\smallskip
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Lean theorem (\texttt{ClarisseSchmidtBalls.*}) & Role in paper & Kernel axioms \\
+\midrule
+\texttt{block\_trace\_termwise\_domination} & Thm.~\ref{thm:block-trace}: termwise $\frac{x}{1+x} \ge \frac{x}{1+s}$ & \texttt{propext, Quot.sound} \\
+\texttt{rational\_subadd\_two} & Thm.~\ref{thm:block-trace}: two-term $\mathbb{Q}_{\ge 0}$ subadditivity & \texttt{propext, Quot.sound} \\
+\texttt{block\_trace\_k\_pos\_all\_k} & Thm.~\ref{thm:block-trace}: arbitrary-length list ($\forall k$) & \texttt{propext, Quot.sound} \\
+\texttt{c22\_refutation\_benchmark\_k2\_m2} & Thm.~\ref{thm:c22-disproof}(c): $247^2 < 6 \cdot 112^2$ cert. & $\emptyset$ (\texttt{decide}) \\
+\texttt{choi\_trace\_identity} & Thm.~\ref{thm:c22-disproof}: $k\Tr(W_{Q_k}(u,1))$ identity & \texttt{propext, Quot.sound} \\
+\texttt{c22\_universal\_gap\_certificates} & Thm.~\ref{thm:c22-disproof}(a): all-$k \ge 2$ gap certs. & \texttt{propext, Quot.sound} \\
+\texttt{secular\_k1\_identity} & Thm.~\ref{thm:secular}: $k = 1$ boundary factorization & \texttt{propext, Quot.sound} \\
+\texttt{secular\_upper\_root\_elimination} & Thm.~\ref{thm:secular}: $t_+ > 1$ elimination & \texttt{propext, Quot.sound} \\
+\texttt{secular\_sqrt\_lower\_bound} & Thm.~\ref{thm:secular}: $\sqrt{x} \ge 2x/(1+x)$ cleared & \texttt{propext, Quot.sound} \\
+\texttt{secular\_caseB\_s0\_numerator\_nonneg} & Thm.~\ref{thm:secular}: Subcase B ($s=0$) $\ge 0$ & \texttt{propext, Quot.sound} \\
+\texttt{secular\_caseB\_Q\_nonneg} & Thm.~\ref{thm:secular}: Subcase B ($s \ge 1$) $Q(s) \ge 0$ & \texttt{propext, Quot.sound} \\
+\texttt{secular\_continuous\_vs\_discrete\_identities} & Thm.~\ref{thm:secular}: Pell gap & \texttt{propext, Quot.sound} \\
+\texttt{schur\_f2\_universal\_nonneg} & Thm.~\ref{thm:quadratic-ball}(b): $(k-s)(k^2-2s) \ge 0$ & \texttt{propext, Quot.sound} \\
+\texttt{quadratic\_ball\_formula} & Thm.~\ref{thm:quadratic-ball}(b): $k(k+1)+(k-1)$ & \texttt{propext, Quot.sound} \\
+\texttt{bloch\_quadratic\_max\_and\_radii} & Thm.~\ref{thm:quadratic-ball}(c): $4Lz(1-Lz) \le 1$; $15$, $38/3$ & \texttt{propext, Quot.sound} \\
+\texttt{fw2\_explicit\_surplus} & Thm.~\ref{thm:quadratic-ball}(c): FW2 surplus algebra & \texttt{propext, Quot.sound} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\appendix
+\section{Self-Contained Reproducibility Protocol and Rational Certificates}
+\label{app:repro}
+
+All computations are fully deterministic and reproducible from a clean checkout of the public MIT repository
+\begin{center}
+\small\url{https://github.com/lluiseriksson/clarisse-schmidt-balls-resolution}
+\end{center}
+using Python~3.11+ (\texttt{sympy}, \texttt{mpmath}, \texttt{numpy}, \texttt{matplotlib}, \texttt{pytest}) and Lean~4.36.0:
+\begin{verbatim}
+python verify/verify_zero_float.py
+python verify/hp_check.py
+pytest -q -W error tests/test_suite.py
+python scripts/make_figures.py
+python scripts/check_tex_parity.py
+cd lean && lake build --wfail && lake env lean AuditAxioms.lean \
+        && lake env leanchecker --fresh ClarisseSchmidtBalls
+\end{verbatim}
+
+For self-contained hand verification without executing any software, we record the exact rational certificates underlying our primary numerical claims:
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{Minimal Conjecture~II.2 counterexample ($k = 2, d = 4, m = 2, \epsilon = 1/10$).} The unnormalized state is $\ket{\tilde{\psi}} = \ket{00} + \ket{11} + \frac{1}{10}(\ket{22} + \ket{33})$ with $\|\tilde{\psi}\|^2 = \frac{101}{50}$. With $P = \ketbra{0}{0} + \ketbra{1}{1}$ and $D(3/4, 1) = \operatorname{diag}(\frac{\sqrt{3}}{2}, \frac{\sqrt{3}}{2}, 1, 1)$, the valid $2$-Schmidt witness $W_{Q_2}(3/4, 1)$ has exact trace $\Tr(W_{Q_2}(3/4, 1)) = \frac{139}{16}$ and exact expectation $-\bra{\psi} W_{Q_2}(3/4, 1) \ket{\psi} = \frac{7}{505}$, yielding $\beta_{Q_2} = \frac{14039}{224} = 62.674107\dots$ By Lemma~\ref{lem:c22-lb}, $\beta_{\mathrm{C22}} > \frac{101}{10}(4 + \sqrt{6}) = 65.139846\dots$, verified identically by $\frac{10}{101}\cdot\frac{14039}{224} - 4 = \frac{247}{112}$ and $247^2 = 61009 < 75264 = 6 \cdot 112^2$.
+\item \textbf{Exact non-uniform rational two-qutrit and two-ququart FW2/Bloch certificates.} For the skewed two-qutrit state $b = (\frac{2}{3}, \frac{2}{3}, \frac{1}{3})$ ($\sum b_i^2 = 1$), the FW2 sum at $\gamma = 3$ is $\frac{4}{11} + \frac{4}{11} + \frac{1}{5} = \frac{51}{55} < 1$, and the Bloch sum at $L = \frac{3}{2}$ is $\frac{2}{5} + \frac{2}{5} + \frac{1}{7} = \frac{33}{35} < 1$ (certifying $L > 3/2$ and $\beta_{\mathrm{tot}} > 15$). For the skewed two-ququart state $b = (\frac{4}{5}, \frac{2}{5}, \frac{2}{5}, \frac{1}{5})$ ($\sum b_i^2 = 1$), the FW2 sum at $\gamma = 2$ is $\frac{86642}{105821} < 1$ and the Bloch sum at $L = \frac{4}{3}$ is $\frac{862084}{999271} < 1$ (certifying $L > 4/3$ and $\beta_{\mathrm{tot}} > \frac{38}{3}$).
+\item \textbf{Verification manifest.} The deterministic SHA-256 hash of the canonical JSON output produced by \texttt{verify/verify\_zero\_float.py} is
+\begin{center}
+\footnotesize\texttt{107a49022d5e2a17b57802b5fe3b1b6b21c7a19ea98dc68e397f88d2dffc449b}.
+\end{center}
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{TerhalHorodecki2000}
+B.~M. Terhal and P.~Horodecki,
+\emph{Schmidt number for density matrices},
+Phys.\ Rev.\ A \textbf{61}, 040301(R) (2000).
+
+\bibitem{SanperaBrussLewenstein2001}
+A.~Sanpera, D.~Bru\ss, and M.~Lewenstein,
+\emph{Schmidt-number witnesses and bound entanglement},
+Phys.\ Rev.\ A \textbf{63}, 050301(R) (2001).
+
+\bibitem{VidalTarrach1999}
+G.~Vidal and R.~Tarrach,
+\emph{Robustness of entanglement},
+Phys.\ Rev.\ A \textbf{59}, 141 (1999).
+
+\bibitem{GurvitsBarnum2002}
+L.~Gurvits and H.~Barnum,
+\emph{Largest separable balls around the maximally mixed bipartite quantum state},
+Phys.\ Rev.\ A \textbf{66}, 062311 (2002).
+
+\bibitem{Clarisse2006}
+L.~Clarisse,
+\emph{On the Schmidt robustness of pure states},
+J.\ Phys.\ A: Math.\ Gen.\ \textbf{39}, 4239 (2006),
+arXiv:quant-ph/0512012.
+
+\bibitem{Lewenstein2016}
+M.~Lewenstein, R.~Augusiak, D.~Chru\'sci\'nski, S.~Rana, and J.~Samsonowicz,
+\emph{Sufficient separability criteria and linear maps},
+Phys.\ Rev.\ A \textbf{93}, 042335 (2016).
+
+\bibitem{Johnston2018}
+N.~Johnston, C.-K.~Li, S.~Plosker, Y.-T.~Poon, and B.~Regula,
+\emph{Evaluating the robustness of $k$-coherence and $k$-entanglement},
+Phys.\ Rev.\ A \textbf{98}, 022328 (2018),
+arXiv:1806.00653.
+
+\bibitem{AbellanetVidal2026}
+A.~Abellanet-Vidal, G.~M\"uller-Rigat, and E.~Rico,
+\emph{Entanglement certification from spectra: negativity and Schmidt number},
+Quantum \textbf{10}, 2260 (2026), arXiv:2604.02420.
+
+\end{thebibliography}
+
+\end{document}

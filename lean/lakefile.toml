@@ -1,0 +1,7 @@
+name = "ClarisseSchmidtBalls"
+version = "0.1.0"
+defaultTargets = ["ClarisseSchmidtBalls"]
+
+[[lean_lib]]
+name = "ClarisseSchmidtBalls"
+moreLeanArgs = ["-DwarningAsError=true"]

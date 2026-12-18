@@ -1,0 +1,18 @@
+import ClarisseSchmidtBalls
+
+#print axioms ClarisseSchmidtBalls.block_trace_termwise_domination
+#print axioms ClarisseSchmidtBalls.rational_subadd_two
+#print axioms ClarisseSchmidtBalls.block_trace_k_pos_all_k
+#print axioms ClarisseSchmidtBalls.c22_refutation_benchmark_k2_m2
+#print axioms ClarisseSchmidtBalls.choi_trace_identity
+#print axioms ClarisseSchmidtBalls.c22_universal_gap_certificates
+#print axioms ClarisseSchmidtBalls.secular_k1_identity
+#print axioms ClarisseSchmidtBalls.secular_upper_root_elimination
+#print axioms ClarisseSchmidtBalls.secular_sqrt_lower_bound
+#print axioms ClarisseSchmidtBalls.secular_caseB_s0_numerator_nonneg
+#print axioms ClarisseSchmidtBalls.secular_caseB_Q_nonneg
+#print axioms ClarisseSchmidtBalls.secular_continuous_vs_discrete_identities
+#print axioms ClarisseSchmidtBalls.schur_f2_universal_nonneg
+#print axioms ClarisseSchmidtBalls.quadratic_ball_formula
+#print axioms ClarisseSchmidtBalls.bloch_quadratic_max_and_radii
+#print axioms ClarisseSchmidtBalls.fw2_explicit_surplus
