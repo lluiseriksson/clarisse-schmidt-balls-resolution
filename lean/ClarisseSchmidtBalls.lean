@@ -253,13 +253,15 @@ theorem int_sq1_mul3 (x : Int) :
   have e2 : 2 * x * 3 = 6 * x := by rw [Int.mul_assoc, Int.mul_comm x 3, ← Int.mul_assoc]; omega
   omega
 
-/-- Universal all-k >= 2 algebraic certificates for Theorem 2. -/
+/-- Universal all-k >= 2 algebraic certificates for Theorem 4.2(a):
+    (k-1)^2*(k+1) < k^3, k^4 < 4*(k-1)^2*k*(k+1), 71^2 > 2*50^2 (so 1/sqrt(2) < 71/100),
+    and 271*21 < 20*300 (so 1 - 29/300 = 271/300 < 20/21). -/
 theorem c22_universal_gap_certificates (K : Nat) :
     let k : Int := (K : Int) + 2
     ((k - 1) * (k - 1) * (k + 1) < k * k * k) ∧
     (k * k * k * k < 4 * (k - 1) * (k - 1) * k * (k + 1)) ∧
     (71 * 71 > 2 * 50 * 50) ∧
-    (29 * 20 > 300) := by
+    (271 * 21 < 20 * 300) := by
   intro k
   have hk : k = (K : Int) + 2 := rfl
   have hK : (0 : Int) ≤ (K : Int) := Int.natCast_nonneg K

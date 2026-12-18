@@ -139,22 +139,27 @@ def check_table2(tex: str) -> int:
     rows = extract_table_rows(tex, "tab:balls")
     assert len(rows) == 6, f"Expected 6 rows in tab:balls, got {len(rows)}"
     for row in rows:
-        assert len(row) == 7, f"Expected 7 cols, got {len(row)}: {row}"
+        assert len(row) == 8, f"Expected 8 cols, got {len(row)}: {row}"
         k = int(row[0])
         kk = mp.mpf(k)
-        m_eff = kk + mp.sqrt(kk**2 - 1)
-        cont_min = 2 * kk**2 - 1 + 2 * kk * mp.sqrt(kk**2 - 1)
+        cont_inf = 2 * kk**2 - 1 + 2 * kk * mp.sqrt(kk**2 - 1)
         disc_min = 2 * (2 * k**2 - 1)
-        gap = mp.mpf(1) / cont_min
+        gap = mp.mpf(1) / cont_inf
         quad_ball = k**2 + 2 * k - 1
-        prior_lin = k + 1
+        prior_2k = 2 * k
+        prior_k1 = k + 1
 
-        assert abs(mp.mpf(row[1]) - m_eff) < mp.mpf("5.01e-7")
-        assert abs(mp.mpf(row[2]) - cont_min) < mp.mpf("5.01e-7")
+        if k == 1:
+            assert "1^+" in row[1], f"Expected limiting infimum marker 1^+ at k=1, got {row[1]}"
+        else:
+            m_eff = kk + mp.sqrt(kk**2 - 1)
+            assert abs(mp.mpf(row[1]) - m_eff) < mp.mpf("5.01e-7")
+        assert abs(mp.mpf(row[2]) - cont_inf) < mp.mpf("5.01e-7")
         assert int(row[3]) == disc_min
         assert abs(mp.mpf(row[4]) - gap) < mp.mpf("5.01e-7")
         assert int(row[5]) == quad_ball
-        assert int(row[6]) == prior_lin
+        assert int(row[6]) == prior_2k
+        assert int(row[7]) == prior_k1
     return len(rows)
 
 
@@ -183,9 +188,15 @@ def check_prose_and_branding(tex: str, pdf_path: Path, log_path: Path) -> None:
         cleaned = re.sub(r"\\texttt\{[^}]*\}", "", line)
         assert "--" not in cleaned, f"Double dash in prose at line {lineno}: {line}"
 
-    # 4. Exact rational benchmark strings in main.tex
-    for token in ["14039", "224", "61009", "75264", "38", "51}{55}", "33}{35}", "86642}{105821}", "862084}{999271}"]:
+    # 4. Exact rational benchmark strings and arithmetic consistency in Appendix A
+    for token in [
+        "\\frac{139}{16}", "\\frac{14}{101}", "\\frac{14039}{224}",
+        "61009", "75264", "\\frac{38}{3}",
+        "51}{55}", "33}{35}", "86642}{105821}", "862084}{999271}",
+    ]:
         assert token in tex, f"Expected exact certificate token missing from main.tex: {token}"
+    assert Fraction(139, 16) / Fraction(14, 101) == Fraction(14039, 224)
+    assert "7}{505}" not in tex, "Stale factor-of-10 typo 7/505 found in main.tex!"
 
     # 5. Check main.log if present
     if log_path.exists():

@@ -113,6 +113,8 @@ def check_c02_clarisse_c22_refutation() -> dict:
     u0 = Fraction(3, 4)
     trW = (k0**2 - 1) * u0**2 + 2 * k0 * m0 * u0 + Fraction(m0 * (k0 - 1), k0)
     neg_exp = (m0 * eps0 * (2 * u0 - Fraction(m0 * (k0 - 1), k0) * eps0)) / (k0 + m0 * eps0**2)
+    assert trW == Fraction(139, 16), f"Got trW={trW}"
+    assert neg_exp == Fraction(14, 101), f"Got neg_exp={neg_exp}"
     beta_q2_rat = trW / neg_exp
     assert beta_q2_rat == Fraction(14039, 224), f"Got {beta_q2_rat}"
 
@@ -122,7 +124,7 @@ def check_c02_clarisse_c22_refutation() -> dict:
     lhs_minus_4 = beta_q2_rat * Fraction(10, 101) - 4
     assert lhs_minus_4 == Fraction(247, 112)
     assert lhs_minus_4 > 0
-    assert lhs_minus_4**2 < 6  # 2479^2 = 61009 < 75264 = 6 * 1120^2!
+    assert lhs_minus_4**2 < 6  # 247^2 = 61009 < 75264 = 6 * 112^2
     lhs_sq_num = lhs_minus_4.numerator**2
     rhs_sq_num = 6 * (lhs_minus_4.denominator**2)
     assert lhs_sq_num == 61009 and rhs_sq_num == 75264 and lhs_sq_num < rhs_sq_num
@@ -149,8 +151,9 @@ def check_c02_clarisse_c22_refutation() -> dict:
     gap_poly_shifted = sp.expand(gap_poly.subs(ks, 2 + K))
     # At k = 2+K: 3*(2+K)^3 - 4*(2+K)^2 - 4*(2+K) + 4 = 3*K^3 + 14*K^2 + 16*K + 4 > 0!
     assert gap_poly_shifted == 3 * K**3 + 14 * K**2 + 16 * K + 4
-    # So relative gap >= (1/3) * (1 - 1/sqrt(2)) > (1/3) * (29/100) = 29/300 > 1/20 = 15/300!
+    # So relative gap >= (1/3) * (1 - 1/sqrt(2)) > (1/3) * (29/100) = 29/300, and 1 - 29/300 = 271/300 < 20/21!
     assert Fraction(29, 300) > Fraction(1, 20)
+    assert Fraction(271, 300) < Fraction(20, 21)
 
     # 3. Verify exact rational witnesses for all (k, m) in {2,3,4,5}^2 at eps = 1/(10*k*m)
     # Using rational u_rat approximating u_0 = sqrt(m/(k(k+1))) to 1/1000!

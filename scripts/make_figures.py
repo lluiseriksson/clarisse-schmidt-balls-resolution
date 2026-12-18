@@ -90,25 +90,28 @@ def make_fig1(out_dir: Path) -> None:
     ax1.legend(loc="upper right", bbox_to_anchor=(0.99, 0.91), frameon=True,
                framealpha=0.95, fontsize=7.6, ncol=2, columnspacing=0.8)
 
-    # Panel (b): Theorem 4 quadratic Schmidt balls vs linear baseline & Conj II.1
+    # Panel (b): Theorem 6.2 quadratic Schmidt balls vs linear baselines & Conj II.1
     ks = list(range(1, 11))
     b_c21 = [float(2 * (2 * k * k - 1)) for k in ks]
     b_quad = [float(k * k + 2 * k - 1) for k in ks]
+    b_lin2k = [float(2 * k) for k in ks]
     b_lin = [float(k + 1) for k in ks]
 
-    ax2.plot(ks, b_c21, color="#1f4e79", marker="s", markersize=5.0,
+    ax2.plot(ks, b_c21, color="#1f4e79", marker="s", markersize=4.8,
              label=r"Clarisse Conj. II.1 / Thm. 5.1: $2(2k^2 - 1)$")
-    ax2.plot(ks, b_quad, color="#c0392b", marker="o", markersize=5.0,
+    ax2.plot(ks, b_quad, color="#c0392b", marker="o", markersize=4.8,
              label=r"Universal quadratic ball (Thm. 6.2(b)): $k^2 + 2k - 1$")
-    ax2.plot(ks, b_lin, color="#566573", linestyle="--", marker="^", markersize=4.8,
-             label=r"Prior linear bound (Quantum 2026): $k + 1$")
+    ax2.plot(ks, b_lin2k, color="#2c3e50", linestyle="-.", marker="v", markersize=4.4,
+             label=r"Prior linear bound (Clarisse 2006 / [6]): $2k$")
+    ax2.plot(ks, b_lin, color="#7f8c8d", linestyle="--", marker="^", markersize=4.4,
+             label=r"Linear bound (Quantum 2026, Thm. 5): $k + 1$")
 
-    ax2.fill_between(ks, b_lin, b_quad, color="#c0392b", alpha=0.10)
+    ax2.fill_between(ks, b_lin2k, b_quad, color="#c0392b", alpha=0.10)
 
     # Exact d=3 (15) and d=4 (38/3) points at k=2
-    ax2.scatter([2], [15.0], color="#1e8449", s=75, zorder=7, marker="D",
-                label=r"Exact $d=3$ sharp ball ($k=2$): $\beta = 15$")
-    ax2.scatter([2], [float(mp.mpf(38) / mp.mpf(3))], color="#8e44ad", s=85, zorder=7, marker="*",
+    ax2.scatter([2], [15.0], color="#1e8449", s=70, zorder=7, marker="D",
+                label=r"Sharp $d=3$ ball ($k=2$, Thm. 6.2(c)): $\beta = 15$")
+    ax2.scatter([2], [float(mp.mpf(38) / mp.mpf(3))], color="#8e44ad", s=80, zorder=7, marker="*",
                 label=r"Constructive $d=4$ ball ($k=2$): $\beta = 38/3$")
 
     ax2.set_title(r"(b) Dimension-Independent Schmidt Ball Thresholds $\beta_k$")
@@ -116,10 +119,10 @@ def make_fig1(out_dir: Path) -> None:
     ax2.set_ylabel(r"Admissible ball radius $\beta_k$ (log scale)")
     ax2.set_yscale("log")
     ax2.set_xlim(0.6, 10.4)
-    ax2.set_ylim(1.5, 2200)
+    ax2.set_ylim(1.5, 4800)
     ax2.set_xticks(ks)
     ax2.grid(True, which="both", alpha=0.22, linewidth=0.6)
-    ax2.legend(loc="upper left", frameon=True, framealpha=0.95, fontsize=8.0)
+    ax2.legend(loc="upper left", frameon=True, framealpha=0.95, fontsize=7.5)
 
     pdf_path = out_dir / "fig1_clarisse_summary.pdf"
     png_path = out_dir / "fig1_clarisse_summary.png"
@@ -199,7 +202,7 @@ def make_fig2(out_dir: Path) -> None:
 
     ax2.set_title(r"(b) Exact Discrete-Continuous Gap $\Delta_k$")
     ax2.set_xlabel(r"Schmidt number $k$")
-    ax2.set_ylabel(r"Gap $\Delta_k = 2(2k^2 - 1) - \beta_{\mathrm{cont}}^*(k)$ (log scale)")
+    ax2.set_ylabel(r"Gap $\Delta_k = 2(2k^2 - 1) - \inf_{m>k}\beta_{\mathrm{cont}}(m)$ (log scale)")
     ax2.set_yscale("log")
     ax2.set_xlim(0.6, 12.4)
     ax2.set_xticks(ks)
