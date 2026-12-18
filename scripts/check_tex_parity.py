@@ -15,6 +15,7 @@ Checks:
 from __future__ import annotations
 
 import re
+import shutil
 import subprocess
 import sys
 from fractions import Fraction
@@ -202,7 +203,7 @@ def check_prose_and_branding(tex: str, pdf_path: Path, log_path: Path) -> None:
             assert m is None, f"LaTeX log issue matched /{pat}/: {m.group(0)}"
 
     # 6. Check main.pdf text via pdftotext if available
-    if pdf_path.exists():
+    if pdf_path.exists() and shutil.which("pdftotext"):
         proc = subprocess.run(
             ["pdftotext", str(pdf_path), "-"],
             capture_output=True,
